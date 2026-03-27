@@ -1,0 +1,3 @@
+
+[target.aarch64-apple-darwin]
+rustflags = ["-L/nix/store/vh87hyvf719ma4nv00blnx4sxm4wd58g-libiconv-109/lib"]

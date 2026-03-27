@@ -1,0 +1,22 @@
+[package]
+name = "bible_downloader"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.102"
+clap = { version = "4.6.0", features = ["derive"] }
+directories = "6.0.0"
+indicatif = "0.18.4"
+reqwest = { version = "0.12.28", features = ["json"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+tokio = { version = "1.50.0", features = ["full"] }
+toml = "1.1.0"
+tower-lsp = "0.20.0"
+zip = "8.4.0"
+console = "0.16.3"
+flate2 = "1.1.9"
+tar = "0.4.45"
+futures-util = "0.3.32"
+chrono = { version = "0.4.44", features = ["serde"] }
