@@ -14,9 +14,10 @@ pub struct ApiCache {
     default_ttl: Duration,
 }
 impl ApiCache {
-    pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
-        let project_dirs = ProjectDirs::from("org", "helloao", "bible-app")
-            .ok_or("Failed to determine project directories")?;
+    pub fn new() -> anyhow::Result<Self> {
+        let project_dirs = ProjectDirs::from("org", "helloao", "bible-app").ok_or(
+            anyhow::Error::msg("Failed to determine project directories"),
+        )?;
         Ok(Self {
             project_dirs,
             default_ttl: DEFAULT_TTL,
@@ -36,8 +37,9 @@ impl ApiCache {
         if let Some(cached) = self.load_from_disk::<T>(&cache_path).await? {
             if self.is_valid(&cached, ttl) {
                 println!(
-                    "Cache hit for '{cache_key}' ({}h old)",
-                    (Utc::now() - cached.timestamp).num_hours()
+                    "Cache hit for '{cache_key}' ({}h old) at {}",
+                    (Utc::now() - cached.timestamp).num_hours(),
+                    cache_path.to_string_lossy()
                 );
                 return Ok(cached.data);
             }
