@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use clap::{Parser, Subcommand};
 
 use crate::{
@@ -20,14 +22,24 @@ pub struct Args {
 }
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Initalize the bible_scholar project folder
+    Init {
+        /// Path to the to be created project folder
+        /// [default = current working directory.]
+        #[arg(short, long, required = false)]
+        path: PathBuf,
+    },
+    /// Foo Bar Baz
     Translations {
         #[command(subcommand)]
         translations_action: TranslationAction,
     },
+    /// Foo Bar Baz
     Commentaries {
         #[command(subcommand)]
         commentary_action: CommentaryAction,
     },
+    /// Foo Bar Baz
     Datasets {
         #[command(subcommand)]
         dataset_action: DatasetAction,
@@ -36,6 +48,7 @@ enum Commands {
 #[allow(unused)]
 pub async fn resolve_args(args: Args) {
     match args.command {
+        Commands::Init { path } => todo!(),
         Commands::Translations {
             translations_action,
         } => resolve_translation_action(translations_action).await,
