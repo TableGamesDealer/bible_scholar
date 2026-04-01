@@ -1,0 +1,167 @@
+use super::*;
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct BibleApiResponseAvailableTranslations {
+    pub translations: Vec<Translation>,
+}
+impl ApiResponse for BibleApiResponseAvailableTranslations {}
+impl FormatResponse for BibleApiResponseAvailableTranslations {
+    type Doot = Translation;
+
+    fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
+        &mut self.translations
+    }
+    fn what_am_i() -> &'static str {
+        "Translation"
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[allow(non_snake_case, unused)]
+pub struct Translation {
+    pub id: String,
+    pub name: String,
+    pub website: String,
+    pub licenseUrl: String,
+    pub shortName: String,
+    pub englishName: String,
+    pub language: String,
+    pub textDirection: String,
+    pub sha256: String,
+    pub availableFormats: Vec<String>,
+    pub listOfBooksApiLink: String,
+    pub completeTranslationApiLink: String,
+    pub numberOfBooks: u32,
+    pub totalNumberOfChapters: u32,
+    pub totalNumberOfVerses: u32,
+    pub languageName: String,
+    pub languageEnglishName: String,
+}
+impl GetEnglishName for Translation {
+    fn get_english_name(&self) -> String {
+        self.englishName.clone()
+    }
+
+    fn get_language_english_name(&self) -> String {
+        self.languageEnglishName.clone()
+    }
+
+    fn get_id(&self) -> String {
+        self.id.clone()
+    }
+
+    fn get_url(&self) -> String {
+        self.completeTranslationApiLink.clone()
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct BibleApiResponseAvailableCommentaries {
+    commentaries: Vec<Commentary>,
+}
+impl ApiResponse for BibleApiResponseAvailableCommentaries {}
+impl FormatResponse for BibleApiResponseAvailableCommentaries {
+    type Doot = Commentary;
+
+    fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
+        &mut self.commentaries
+    }
+    fn what_am_i() -> &'static str {
+        "Commentary"
+    }
+}
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[allow(non_snake_case, unused)]
+pub struct Commentary {
+    id: String,
+    name: String,
+    website: String,
+    licenseUrl: String,
+    licenseNotes: Option<String>,
+    licenseNotice: Option<String>,
+    englishName: String,
+    language: String,
+    textDirection: String,
+    sha256: String,
+    availableFormats: Vec<String>,
+    listOfBooksApiLink: String,
+    listOfProfilesApiLink: String,
+    numberOfBooks: u32,
+    totalNumberOfChapters: u32,
+    totalNumberOfVerses: u32,
+    totalNumberOfProfiles: u32,
+    languageName: String,
+    languageEnglishName: String,
+}
+impl GetEnglishName for Commentary {
+    fn get_english_name(&self) -> String {
+        self.englishName.clone()
+    }
+
+    fn get_language_english_name(&self) -> String {
+        self.languageEnglishName.clone()
+    }
+
+    fn get_id(&self) -> String {
+        self.id.clone()
+    }
+
+    fn get_url(&self) -> String {
+        self.listOfBooksApiLink.clone()
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct BibleApiResponseAvailableDatasets {
+    datasets: Vec<Dataset>,
+}
+impl ApiResponse for BibleApiResponseAvailableDatasets {}
+impl FormatResponse for BibleApiResponseAvailableDatasets {
+    type Doot = Dataset;
+
+    fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
+        &mut self.datasets
+    }
+    fn what_am_i() -> &'static str {
+        "Dataset"
+    }
+}
+#[derive(Serialize, Deserialize, Debug, Clone)]
+#[allow(non_snake_case, unused)]
+pub struct Dataset {
+    id: String,
+    name: String,
+    website: String,
+    licenseUrl: String,
+    licenseNotes: String,
+    englishName: String,
+    language: String,
+    textDirection: String,
+    sha256: String,
+    availableFormats: Vec<String>,
+    listOfBooksApiLink: String,
+    numberOfBooks: u32,
+    totalNumberOfChapters: u32,
+    totalNumberOfVerses: u32,
+    totalNumberOfReferences: u32,
+    languageName: String,
+    languageEnglishName: String,
+}
+impl GetEnglishName for Dataset {
+    fn get_english_name(&self) -> String {
+        self.englishName.clone()
+    }
+
+    fn get_language_english_name(&self) -> String {
+        self.languageEnglishName.clone()
+    }
+
+    fn get_id(&self) -> String {
+        self.id.clone()
+    }
+
+    fn get_url(&self) -> String {
+        self.listOfBooksApiLink.clone()
+    }
+}

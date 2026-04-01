@@ -1,4 +1,8 @@
-use crate::{ApiCache, Choose, WriteArgs, helloao_api::CompleteTranslation};
+use crate::{
+    cli::args::Choose,
+    core::{cache::ApiCache, traits::WriteArgs},
+    sources::helloao::models::HelloaoCompleteTranslation,
+};
 use anyhow::anyhow;
 use clap::Parser;
 use std::path::PathBuf;
@@ -23,6 +27,7 @@ pub struct ImportArgs {
     /// Overwrite destination file
     #[arg(short = 'F', long, required = false)]
     pub force_overwrite: bool,
+    /// also print to stdout
     #[arg(
             short = 'p',
             long,
@@ -51,7 +56,7 @@ impl WriteArgs for ImportArgs {
 }
 pub async fn get_bible(import_args: ImportArgs) -> anyhow::Result<()> {
     let cache = ApiCache::new()?;
-    let complete_translations: CompleteTranslation = cache
+    let complete_translations: HelloaoCompleteTranslation = cache
         .get_or_fetch(
             &format!("complete_{}", import_args.translation_id),
             &format!(

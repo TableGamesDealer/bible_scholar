@@ -1,9 +1,7 @@
-use crate::{
-    CleanArgs, ExportArgs, FormatArgs, ImportArgs, InfoArgs, InitArgs, ListArgs, SyncArgs,
-    WorkspaceArgs, get_bible, get_list,
-};
+use crate::cli::commands::*;
 use anyhow::{Result, anyhow};
 use clap::{Parser, Subcommand, ValueEnum};
+
 #[derive(Parser, Debug)]
 #[command(
     version,

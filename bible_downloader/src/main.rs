@@ -1,4 +1,4 @@
-use bible_downloader::Args;
+use bible_downloader::cli::args::Args;
 use clap::Parser;
 #[tokio::main]
 #[allow(unused)]

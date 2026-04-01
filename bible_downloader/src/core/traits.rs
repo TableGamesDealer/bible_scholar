@@ -5,11 +5,12 @@ use std::{
     path::PathBuf,
 };
 
-use crate::{ApiCache, ListArgs};
 use anyhow::{Error, Result, anyhow};
 use chrono::Duration;
 use directories::BaseDirs;
 use serde::{Serialize, de::DeserializeOwned};
+
+use crate::{cli::commands::ListArgs, core::cache::ApiCache};
 pub trait ApiResponse:
     Sized + Serialize + DeserializeOwned + Send + Sync + Clone + 'static
 {

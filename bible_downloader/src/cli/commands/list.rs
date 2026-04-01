@@ -1,15 +1,14 @@
-use std::path::PathBuf;
-
-use anyhow::Result;
-use clap::Parser;
-
+use super::*;
 use crate::{
-    ApiResponse, Choose, FormatResponse, WriteArgs,
-    helloao_api::{
+    core::traits::{ApiResponse, FormatResponse},
+    sources::helloao::api::{
         BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
         BibleApiResponseAvailableTranslations,
     },
 };
+use anyhow::Result;
+use clap::Parser;
+use std::path::PathBuf;
 #[derive(Parser, Debug)]
 /// Arguments for the list command
 pub struct ListArgs {
