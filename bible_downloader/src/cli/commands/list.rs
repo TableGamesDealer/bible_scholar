@@ -79,26 +79,21 @@ pub struct ListArgs {
     #[arg(short = 'F', long, required = false)]
     pub force_overwrite: bool,
 }
-
 impl WriteArgs for ListArgs {
     fn try_get_path(&self) -> Option<PathBuf> {
         self.output_path.clone()
     }
-
     fn get_force_overwrite(&self) -> bool {
         self.force_overwrite
     }
-
     fn get_format(&self) -> bool {
         self.keep_format
     }
-
     fn get_print(&self) -> bool {
         self.print_to_stdout
     }
 }
 /// Returns a list of desired items
-#[allow(clippy::too_many_arguments)]
 pub async fn get_list(list_args: &ListArgs) -> Result<()> {
     match list_args.choose {
         Choose::Translation => BibleApiResponseAvailableTranslations::get(
@@ -115,7 +110,6 @@ pub async fn get_list(list_args: &ListArgs) -> Result<()> {
         )
         .await?
         .resolve(list_args),
-
         Choose::Commentary => BibleApiResponseAvailableCommentaries::get(
             "available_commentaries",
             "https://bible.helloao.org/api/available_commentaries.json",

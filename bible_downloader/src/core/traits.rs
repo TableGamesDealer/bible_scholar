@@ -10,7 +10,10 @@ use chrono::Duration;
 use directories::BaseDirs;
 use serde::{Serialize, de::DeserializeOwned};
 
-use crate::{cli::commands::ListArgs, core::cache::ApiCache};
+use crate::{
+    cli::commands::{ImportArgs, ListArgs},
+    core::cache::ApiCache,
+};
 pub trait ApiResponse:
     Sized + Serialize + DeserializeOwned + Send + Sync + Clone + 'static
 {
@@ -34,9 +37,7 @@ pub trait FormatResponse: Sized + Serialize {
     fn get_vec(&mut self) -> &mut Vec<Self::Doot>;
     fn what_am_i() -> &'static str;
     fn resolve(&mut self, list_args: &ListArgs) -> Result<()> {
-        println!("Reached 1!");
         let str = if list_args.list_available_languages {
-            println!("Reached 2!");
             self.get_vec().dedup_by_key(|x| x.get_english_name());
             self.get_vec()
                 .iter()
@@ -44,19 +45,15 @@ pub trait FormatResponse: Sized + Serialize {
                 .collect::<Vec<_>>()
                 .join("\n")
         } else {
-            println!("Reached 3!");
             if let Some(string) = &list_args.filter_by_languages {
-                println!("Reached 4!");
                 self.get_vec().retain(|translation| {
                     let lang = translation.get_language_english_name().to_lowercase();
                     string.to_lowercase().contains(&lang)
                 });
             }
             if list_args.keep_format {
-                println!("Reached 5!");
                 serde_json::to_string(&self).map_err(|x| anyhow!("{x}"))?
             } else {
-                println!("Reached 6!");
                 self.get_vec()
                     .iter()
                     .map(|x| {
@@ -174,4 +171,21 @@ impl TextFormat for String {
     fn format_to_txt(&self) -> String {
         self.clone()
     }
+}
+pub trait GetFromAPI: 'static + Sized + Send + Sync + Clone + Serialize + DeserializeOwned {
+    #[allow(async_fn_in_trait)]
+    async fn get_or_fetch(import_args: &ImportArgs) -> Result<Self> {
+        let cache = ApiCache::new()?;
+
+        cache
+            .get_or_fetch(
+                &Self::make_cache_key(&import_args.translation_id),
+                &Self::make_url(&import_args.translation_id),
+                None,
+            )
+            .await
+            .map_err(|x| anyhow!("Could not fetch {}\n{}", import_args.translation_id, x))
+    }
+    fn make_cache_key(translation_id: &str) -> String;
+    fn make_url(translation_id: &str) -> String;
 }

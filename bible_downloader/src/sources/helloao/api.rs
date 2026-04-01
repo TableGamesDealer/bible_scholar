@@ -1,3 +1,5 @@
+use crate::{core::traits::GetFromAPI, sources::helloao::models::HelloaoCompleteTranslation};
+
 use super::*;
 use serde::{Deserialize, Serialize};
 
@@ -163,5 +165,16 @@ impl GetEnglishName for Dataset {
 
     fn get_url(&self) -> String {
         self.listOfBooksApiLink.clone()
+    }
+}
+impl GetFromAPI for HelloaoCompleteTranslation {
+    fn make_cache_key(translation_id: &str) -> String {
+        format!("complete_{}", translation_id)
+    }
+    fn make_url(translation_id: &str) -> String {
+        format!(
+            "https://bible.helloao.org/api/{}/complete.json",
+            translation_id
+        )
     }
 }

@@ -4,73 +4,72 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, to_string_pretty};
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "CompleteTranslations")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// Complete translation from Helloao API
 pub struct HelloaoCompleteTranslation {
     pub translation: HelloaoTranslation,
     pub books: Vec<HelloaoBook>,
 }
-
 impl Display for HelloaoCompleteTranslation {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", to_string_pretty(self).unwrap())
     }
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Translation")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// translation from Helloao API
 pub struct HelloaoTranslation {
     pub id: String,
     pub name: String,
     pub website: String,
-    pub licenseUrl: String,
-    pub shortName: String,
-    pub englishName: String,
+    pub license_url: String,
+    pub short_name: String,
+    pub english_name: String,
     pub language: String,
-    pub textDirection: String,
+    pub text_direction: String,
     pub sha256: String,
-    pub availableFormats: Vec<String>,
-    pub listOfBooksApiLink: String,
-    pub completeTranslationApiLink: String,
-    pub numberOfBooks: i64,
-    pub totalNumberOfChapters: i64,
-    pub totalNumberOfVerses: i64,
-    pub languageName: String,
-    pub languageEnglishName: String,
+    pub available_formats: Vec<String>,
+    pub list_of_books_api_link: String,
+    pub complete_translation_api_link: String,
+    pub number_of_books: i64,
+    pub total_number_of_chapters: i64,
+    pub total_number_of_verses: i64,
+    pub language_name: String,
+    pub language_english_name: String,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Book")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// translation from Helloao API
 pub struct HelloaoBook {
     pub id: String,
     pub name: String,
-    pub commonName: String,
+    pub common_name: String,
     pub title: String,
     pub order: i64,
-    pub numberOfChapters: i64,
-    pub totalNumberOfVerses: i64,
+    pub number_of_chapters: i64,
+    pub total_number_of_verses: i64,
     pub chapters: Vec<HelloaoChapter>,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Chapter")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// chapter from Helloao API
 pub struct HelloaoChapter {
-    pub numberOfVerses: i64,
-    pub thisChapterAudioLinks: HelloaoThisChapterAudioLinks,
+    pub number_of_verses: i64,
+    pub this_chapter_audio_links: HelloaoThisChapterAudioLinks,
     pub chapter: HelloaoChapter2,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "ThisChapterAudioLinks")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// this chapter audio links from Helloao API
 pub struct HelloaoThisChapterAudioLinks {}
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Chapter2")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// chapter 2 from Helloao API
 pub struct HelloaoChapter2 {
     pub number: i64,
@@ -78,29 +77,29 @@ pub struct HelloaoChapter2 {
     pub footnotes: Vec<HelloaoFootnote>,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Content")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// content from Helloao API
 pub struct HelloaoContent {
     #[serde(rename = "type")]
-    pub typeField: String,
+    pub type_field: String,
     pub number: Option<i64>,
     #[serde(default)]
     pub content: Vec<Value>,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Footnote")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// footnote from Helloao API
 pub struct HelloaoFootnote {
-    pub noteId: i64,
+    pub note_id: i64,
     pub caller: String,
     pub text: String,
     pub reference: HelloaoReference,
 }
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[allow(non_snake_case, unused)]
-#[serde(rename = "Reference")]
+#[allow(unused)]
+#[serde(rename_all = "camelCase")]
 /// reference from Helloao API
 pub struct HelloaoReference {
     pub chapter: i64,

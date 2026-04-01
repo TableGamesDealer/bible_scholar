@@ -1,9 +1,11 @@
 use crate::{
     cli::args::Choose,
-    core::{cache::ApiCache, traits::WriteArgs},
+    core::{
+        master_models::MasterCompleteTranslation,
+        traits::{GetFromAPI, WriteArgs},
+    },
     sources::helloao::models::HelloaoCompleteTranslation,
 };
-use anyhow::anyhow;
 use clap::Parser;
 use std::path::PathBuf;
 #[derive(Parser, Debug)]
@@ -36,36 +38,23 @@ pub struct ImportArgs {
         )]
     pub print_to_stdout: bool,
 }
-
 impl WriteArgs for ImportArgs {
     fn try_get_path(&self) -> Option<PathBuf> {
         Some(self.output_path.clone())
     }
-
     fn get_force_overwrite(&self) -> bool {
         self.force_overwrite
     }
-
     fn get_format(&self) -> bool {
         self.format
     }
-
     fn get_print(&self) -> bool {
         self.print_to_stdout
     }
 }
 pub async fn get_bible(import_args: ImportArgs) -> anyhow::Result<()> {
-    let cache = ApiCache::new()?;
-    let complete_translations: HelloaoCompleteTranslation = cache
-        .get_or_fetch(
-            &format!("complete_{}", import_args.translation_id),
-            &format!(
-                "https://bible.helloao.org/api/{}/complete.json",
-                import_args.translation_id
-            ),
-            None,
-        )
-        .await
-        .map_err(|x| anyhow!("Could not fetch {}\n{}", import_args.translation_id, x))?;
-    import_args.write_to(complete_translations)
+    let complete_translations = HelloaoCompleteTranslation::get_or_fetch(&import_args).await?;
+    let x: MasterCompleteTranslation = complete_translations.into();
+    // println!("{:?}", x);
+    import_args.write_to(x)
 }

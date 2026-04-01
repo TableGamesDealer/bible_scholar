@@ -1,7 +1,6 @@
 use crate::cli::commands::*;
 use anyhow::{Result, anyhow};
 use clap::{Parser, Subcommand, ValueEnum};
-
 #[derive(Parser, Debug)]
 #[command(
     version,
