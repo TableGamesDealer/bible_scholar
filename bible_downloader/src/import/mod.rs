@@ -1,65 +1,66 @@
-use std::{
-    fs::{self, File},
-    io::Write,
-    path::PathBuf,
-};
-
-use crate::{
-    cache::ApiCache,
-    helloao_api::{CompleteTranslation, format_translation},
-};
+use crate::{ApiCache, Choose, WriteArgs, helloao_api::CompleteTranslation};
 use anyhow::anyhow;
-use directories::BaseDirs;
+use clap::Parser;
+use std::path::PathBuf;
+#[derive(Parser, Debug)]
+/// Arguments for the list command
+pub struct ImportArgs {
+    /// Choose which to get
+    #[arg(short, long, required = false)]
+    pub choose: Choose,
+    /// Choose which source to get from [TODO: does nothing]
+    #[arg(short, long, required = false)]
+    pub source: bool,
+    /// ID to get specific translation
+    #[arg(short, long, required = true)]
+    pub translation_id: String,
+    /// Where to save the file to
+    #[arg(short, long, required = false)]
+    pub output_path: PathBuf,
+    /// Choose what to format as
+    #[arg(short, long, required = false)]
+    pub format: bool,
+    /// Overwrite destination file
+    #[arg(short = 'F', long, required = false)]
+    pub force_overwrite: bool,
+    #[arg(
+            short = 'p',
+            long,
+            required = false,
+            // conflicts_with = "list_available_languages"
+        )]
+    pub print_to_stdout: bool,
+}
 
-pub async fn get_bible(
-    translation_id: String,
-    output_path: String,
-    format: bool,
-    force_overwrite: bool,
-) -> anyhow::Result<()> {
+impl WriteArgs for ImportArgs {
+    fn try_get_path(&self) -> Option<PathBuf> {
+        Some(self.output_path.clone())
+    }
+
+    fn get_force_overwrite(&self) -> bool {
+        self.force_overwrite
+    }
+
+    fn get_format(&self) -> bool {
+        self.format
+    }
+
+    fn get_print(&self) -> bool {
+        self.print_to_stdout
+    }
+}
+pub async fn get_bible(import_args: ImportArgs) -> anyhow::Result<()> {
     let cache = ApiCache::new()?;
     let complete_translations: CompleteTranslation = cache
         .get_or_fetch(
-            &format!("complete_{translation_id}"),
-            &format!("https://bible.helloao.org/api/{translation_id}/complete.json"),
+            &format!("complete_{}", import_args.translation_id),
+            &format!(
+                "https://bible.helloao.org/api/{}/complete.json",
+                import_args.translation_id
+            ),
             None,
         )
         .await
-        .map_err(|x| anyhow!("Could not fetch {translation_id}\n{}", x))?;
-    let mut path = PathBuf::from(&output_path);
-    if let Some(path_str) = path.to_str()
-        && path_str.starts_with('~')
-        && let Some(base_dirs) = BaseDirs::new()
-    {
-        let home = base_dirs.home_dir();
-        let expanded = path_str.replacen('~', &home.to_string_lossy(), 1);
-        path = PathBuf::from(expanded);
-    }
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
-    }
-    let mut file = if force_overwrite {
-        File::create(&path)?
-    } else {
-        match File::create_new(&path) {
-            Ok(file) => file,
-            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-                panic!(
-                    "File already exists at: {}\nUse --force to overwrite.",
-                    path.display()
-                );
-            }
-            Err(e) => return Err(e.into()),
-        }
-    };
-    if format {
-        serde_json::to_writer_pretty(&mut file, &complete_translations)?;
-    } else {
-        file.write_all(format_translation(&complete_translations).as_bytes())?;
-    }
-
-    file.flush()?;
-
-    println!("✅ Saved to: {}", path.display());
-    Ok(())
+        .map_err(|x| anyhow!("Could not fetch {}\n{}", import_args.translation_id, x))?;
+    import_args.write_to(complete_translations)
 }

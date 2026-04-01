@@ -1,101 +1,128 @@
-use crate::helloao_api::{
-    BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
-    BibleApiResponseAvailableTranslations,
-};
-use crate::{cache::ApiCache, command::Choose};
+use std::path::PathBuf;
 
-pub async fn get_list_action(
-    types: Choose,
-    _source: bool,
-    list_available_languages: bool,
-    filter_by_languages: Option<String>,
-    show_book_url: bool,
-    show_book_id: bool,
-    show_book_language: bool,
-) {
-    let cache = ApiCache::new().unwrap();
-    match types {
-        Choose::Translation => {
-            let mut available_translations: BibleApiResponseAvailableTranslations = cache
-                .get_or_fetch(
-                    "available_translations",
-                    "https://bible.helloao.org/api/available_translations.json",
-                    None,
-                )
-                .await
-                .unwrap();
-            if list_available_languages {
-                available_translations
-                    .translations
-                    .dedup_by_key(|x| x.languageEnglishName.clone());
-                let languages = available_translations
-                    .translations
-                    .iter()
-                    .map(|x| x.languageEnglishName.clone())
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                println!("{}", languages)
-            } else {
-                if let Some(string) = filter_by_languages {
-                    available_translations.translations.retain(|translation| {
-                        let lang = translation.languageEnglishName.to_lowercase();
-                        string.to_lowercase().contains(&lang)
-                    });
-                }
-                let to_print = available_translations
-                    .translations
-                    .iter()
-                    .map(|x| {
-                        let mut string = "".to_string();
-                        if show_book_language {
-                            string = format!("Language: {}", &x.languageEnglishName);
-                        }
-                        if show_book_id && string.is_empty() {
-                            string = format!("id: {}", &x.id);
-                        } else if show_book_id {
-                            string = format!("{} | id: {}", string, &x.id);
-                        }
-                        if string.is_empty() {
-                            string = format!("bible_name: {}", &x.englishName);
-                        } else {
-                            string = format!("{} | bible_name: {}", string, &x.englishName);
-                        }
-                        if show_book_url {
-                            string = format!(
-                                "{} | book_url: https://bible.helloao.org{}",
-                                string, &x.completeTranslationApiLink
-                            );
-                        }
-                        string
-                    })
-                    .collect::<Vec<String>>()
-                    .join("\n");
-                println!("{}", to_print);
-            }
-        }
-        Choose::Dataset => {
-            // TODO: Fix some better logic here. TBD LATER.
-            let available_datasets: BibleApiResponseAvailableDatasets = cache
-                .get_or_fetch(
-                    "available_datasets",
-                    "https://bible.helloao.org/api/available_datasets.json",
-                    None,
-                )
-                .await
-                .unwrap();
-            println!("{:?}", available_datasets);
-        }
-        Choose::Commentary => {
-            // TODO: Fix some better logic here. TBD LATER.
-            let available_commentaries: BibleApiResponseAvailableCommentaries = cache
-                .get_or_fetch(
-                    "available_commentaries",
-                    "https://bible.helloao.org/api/available_commentaries.json",
-                    None,
-                )
-                .await
-                .unwrap();
-            println!("{:?}", available_commentaries);
-        }
+use anyhow::Result;
+use clap::Parser;
+
+use crate::{
+    ApiResponse, Choose, FormatResponse, WriteArgs,
+    helloao_api::{
+        BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
+        BibleApiResponseAvailableTranslations,
+    },
+};
+#[derive(Parser, Debug)]
+/// Arguments for the list command
+pub struct ListArgs {
+    #[arg(short, long, required = false)]
+    pub choose: Choose,
+    #[arg(short, long, required = false)]
+    pub source: bool,
+    #[arg(
+        short = 'a',
+        long,
+        required = false,
+        conflicts_with = "filter_by_languages"
+    )]
+    /// Filter output with desired languages <english/Russian/GREEK>
+    pub list_available_languages: bool,
+    #[arg(
+        short = 'f',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages",
+        help = "list desired languages ex: english/russian/spanish"
+    )]
+    pub filter_by_languages: Option<String>,
+    #[arg(
+        short = 'l',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages"
+    )]
+    pub show_book_language: bool,
+    #[arg(
+        short = 'u',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages"
+    )]
+    pub show_book_url: bool,
+    #[arg(
+        short = 'i',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages"
+    )]
+    pub show_book_id: bool,
+    #[arg(
+            short = 'p',
+            long,
+            required = false,
+            // conflicts_with = "list_available_languages"
+        )]
+    pub print_to_stdout: bool,
+    #[arg(
+        short = 'k',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages",
+        default_value_t = false
+    )]
+    pub keep_format: bool,
+    #[arg(
+        short = 'o',
+        long,
+        required = false,
+        conflicts_with = "list_available_languages"
+    )]
+    pub output_path: Option<PathBuf>,
+    /// Overwrite destination file
+    #[arg(short = 'F', long, required = false)]
+    pub force_overwrite: bool,
+}
+
+impl WriteArgs for ListArgs {
+    fn try_get_path(&self) -> Option<PathBuf> {
+        self.output_path.clone()
+    }
+
+    fn get_force_overwrite(&self) -> bool {
+        self.force_overwrite
+    }
+
+    fn get_format(&self) -> bool {
+        self.keep_format
+    }
+
+    fn get_print(&self) -> bool {
+        self.print_to_stdout
+    }
+}
+/// Returns a list of desired items
+#[allow(clippy::too_many_arguments)]
+pub async fn get_list(list_args: &ListArgs) -> Result<()> {
+    match list_args.choose {
+        Choose::Translation => BibleApiResponseAvailableTranslations::get(
+            "available_translations",
+            "https://bible.helloao.org/api/available_translations.json",
+            None,
+        )
+        .await?
+        .resolve(list_args),
+        Choose::Dataset => BibleApiResponseAvailableDatasets::get(
+            "available_datasets",
+            "https://bible.helloao.org/api/available_datasets.json",
+            None,
+        )
+        .await?
+        .resolve(list_args),
+
+        Choose::Commentary => BibleApiResponseAvailableCommentaries::get(
+            "available_commentaries",
+            "https://bible.helloao.org/api/available_commentaries.json",
+            None,
+        )
+        .await?
+        .resolve(list_args),
     }
 }
