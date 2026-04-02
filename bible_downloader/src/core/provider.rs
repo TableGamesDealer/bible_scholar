@@ -1,26 +1,35 @@
+use crate::{
+    cli::commands::{ImportArgs, ListArgs},
+    core::{
+        master_models::MasterCompleteTranslation,
+        models::{NormalizedCommentary, NormalizedDataset, NormalizedTranslation},
+        registry::SourceFeature,
+    },
+};
 use anyhow::Result;
-
-use crate::{cli::commands::ListArgs, core::master_models::MasterCompleteTranslation};
-
-#[async_trait::async_trait]
+use std::pin::Pin;
+pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 pub trait BibleSource: Send + Sync + 'static {
-    fn id(&self) -> &'static str; // "helloao", "youversion", etc.
+    fn id(&self) -> &'static str;
     fn name(&self) -> &'static str;
-
-    // List operations
-    async fn list_translations(&self, args: &ListArgs) -> Result<Vec<NormalizedTranslation>>;
-    async fn list_commentaries(&self) -> Result<()>;
-    async fn list_datasets(&self) -> Result<()>;
-
-    // Import / Fetch
-    async fn fetch_complete_translation(&self, id: &str) -> Result<MasterCompleteTranslation>;
-
-    // Optional: metadata, capabilities, rate limits, etc.
-    fn supports_format(&self, format: OutputFormat) -> bool;
+    fn list_translations<'a>(
+        &'a self,
+        args: &'a ListArgs,
+    ) -> BoxFuture<'a, Result<Vec<NormalizedTranslation>>>;
+    fn list_commentaries<'a>(
+        &'a self,
+        args: &'a ListArgs,
+    ) -> BoxFuture<'a, Result<Vec<NormalizedCommentary>>>;
+    fn list_datasets<'a>(
+        &'a self,
+        args: &'a ListArgs,
+    ) -> BoxFuture<'a, Result<Vec<NormalizedDataset>>>;
+    fn fetch_complete_translation<'a>(
+        &'a self,
+        import_args: &'a ImportArgs,
+    ) -> BoxFuture<'a, Result<MasterCompleteTranslation>>;
+    fn supports_feature(&self, _feature: SourceFeature) -> bool {
+        false
+    }
 }
-///Temp:
 pub struct OutputFormat;
-pub struct NormalizedTranslation;
-pub struct SourceRegistry {
-    sources: std::collections::HashMap<String, Box<dyn BibleSource>>,
-}

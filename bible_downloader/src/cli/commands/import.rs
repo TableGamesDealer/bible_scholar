@@ -1,10 +1,6 @@
 use crate::{
     cli::args::Choose,
-    core::{
-        master_models::MasterCompleteTranslation,
-        traits::{GetFromAPI, WriteArgs},
-    },
-    sources::helloao::models::HelloaoCompleteTranslation,
+    core::{registry::SourceRegistry, traits::WriteArgs},
 };
 use clap::Parser;
 use std::path::PathBuf;
@@ -16,7 +12,7 @@ pub struct ImportArgs {
     pub choose: Choose,
     /// Choose which source to get from [TODO: does nothing]
     #[arg(short, long, required = false)]
-    pub source: bool,
+    pub source: String,
     /// ID to get specific translation
     #[arg(short, long, required = true)]
     pub translation_id: String,
@@ -52,9 +48,11 @@ impl WriteArgs for ImportArgs {
         self.print_to_stdout
     }
 }
-pub async fn get_bible(import_args: ImportArgs) -> anyhow::Result<()> {
-    let complete_translations = HelloaoCompleteTranslation::get_or_fetch(&import_args).await?;
-    let x: MasterCompleteTranslation = complete_translations.into();
-    // println!("{:?}", x);
-    import_args.write_to(x)
+pub async fn get_bible(import_args: ImportArgs, registry: SourceRegistry) -> anyhow::Result<()> {
+    let source = registry
+        .get(&import_args.source) // we'll add source field
+        .unwrap_or_else(|| registry.default_source());
+
+    let master = source.fetch_complete_translation(&import_args).await?;
+    import_args.write_to(master)
 }

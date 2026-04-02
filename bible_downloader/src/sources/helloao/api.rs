@@ -60,7 +60,7 @@ impl GetEnglishName for Translation {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableCommentaries {
-    commentaries: Vec<Commentary>,
+    pub commentaries: Vec<Commentary>,
 }
 impl ApiResponse for BibleApiResponseAvailableCommentaries {}
 impl FormatResponse for BibleApiResponseAvailableCommentaries {
@@ -76,25 +76,25 @@ impl FormatResponse for BibleApiResponseAvailableCommentaries {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
 pub struct Commentary {
-    id: String,
-    name: String,
-    website: String,
-    licenseUrl: String,
-    licenseNotes: Option<String>,
-    licenseNotice: Option<String>,
-    englishName: String,
-    language: String,
-    textDirection: String,
-    sha256: String,
-    availableFormats: Vec<String>,
-    listOfBooksApiLink: String,
-    listOfProfilesApiLink: String,
-    numberOfBooks: u32,
-    totalNumberOfChapters: u32,
-    totalNumberOfVerses: u32,
-    totalNumberOfProfiles: u32,
-    languageName: String,
-    languageEnglishName: String,
+    pub id: String,
+    pub name: String,
+    pub website: String,
+    pub licenseUrl: String,
+    pub licenseNotes: Option<String>,
+    pub licenseNotice: Option<String>,
+    pub englishName: String,
+    pub language: String,
+    pub textDirection: String,
+    pub sha256: String,
+    pub availableFormats: Vec<String>,
+    pub listOfBooksApiLink: String,
+    pub listOfProfilesApiLink: String,
+    pub numberOfBooks: u32,
+    pub totalNumberOfChapters: u32,
+    pub totalNumberOfVerses: u32,
+    pub totalNumberOfProfiles: u32,
+    pub languageName: String,
+    pub languageEnglishName: String,
 }
 impl GetEnglishName for Commentary {
     fn get_english_name(&self) -> String {
@@ -116,7 +116,7 @@ impl GetEnglishName for Commentary {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableDatasets {
-    datasets: Vec<Dataset>,
+    pub datasets: Vec<Dataset>,
 }
 impl ApiResponse for BibleApiResponseAvailableDatasets {}
 impl FormatResponse for BibleApiResponseAvailableDatasets {
@@ -132,23 +132,23 @@ impl FormatResponse for BibleApiResponseAvailableDatasets {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
 pub struct Dataset {
-    id: String,
-    name: String,
-    website: String,
-    licenseUrl: String,
-    licenseNotes: String,
-    englishName: String,
-    language: String,
-    textDirection: String,
-    sha256: String,
-    availableFormats: Vec<String>,
-    listOfBooksApiLink: String,
-    numberOfBooks: u32,
-    totalNumberOfChapters: u32,
-    totalNumberOfVerses: u32,
-    totalNumberOfReferences: u32,
-    languageName: String,
-    languageEnglishName: String,
+    pub id: String,
+    pub name: String,
+    pub website: String,
+    pub licenseUrl: String,
+    pub licenseNotes: String,
+    pub englishName: String,
+    pub language: String,
+    pub textDirection: String,
+    pub sha256: String,
+    pub availableFormats: Vec<String>,
+    pub listOfBooksApiLink: String,
+    pub numberOfBooks: u32,
+    pub totalNumberOfChapters: u32,
+    pub totalNumberOfVerses: u32,
+    pub totalNumberOfReferences: u32,
+    pub languageName: String,
+    pub languageEnglishName: String,
 }
 impl GetEnglishName for Dataset {
     fn get_english_name(&self) -> String {

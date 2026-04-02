@@ -1,4 +1,4 @@
-use crate::cli::commands::*;
+use crate::{cli::commands::*, core::registry::SourceRegistry};
 use anyhow::{Result, anyhow};
 use clap::{Parser, Subcommand, ValueEnum};
 #[derive(Parser, Debug)]
@@ -17,8 +17,8 @@ pub struct Args {
 }
 impl Args {
     /// resolve arguments gathered by clap CLI.
-    pub async fn resolve_args(self) -> Result<()> {
-        self.command.resolve_command().await
+    pub async fn resolve_args(self, registry: SourceRegistry) -> Result<()> {
+        self.command.resolve_command(registry).await
     }
 }
 #[derive(ValueEnum, Debug, Clone)]
@@ -53,11 +53,11 @@ enum Commands {
 
 impl Commands {
     #[allow(unused)]
-    pub async fn resolve_command(self) -> Result<()> {
+    pub async fn resolve_command(self, registry: SourceRegistry) -> Result<()> {
         match self {
             Commands::Init(init_args) => Err(anyhow!("Init is unimplemented!")),
-            Commands::List(list_args) => get_list(&list_args).await,
-            Commands::Import(import_args) => get_bible(import_args).await,
+            Commands::List(list_args) => get_list(&list_args, &registry).await,
+            Commands::Import(import_args) => get_bible(import_args, registry).await,
             Commands::Format(format_args) => Err(anyhow!("Format is unimplemented!")),
             Commands::Workspace(workspace_args) => Err(anyhow!("Workspace is unimplemented!")),
             Commands::Sync(sync_args) => Err(anyhow!("Sync is unimplemented!")),

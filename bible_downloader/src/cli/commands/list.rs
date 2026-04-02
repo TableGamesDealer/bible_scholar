@@ -1,11 +1,5 @@
 use super::*;
-use crate::{
-    core::traits::{ApiResponse, FormatResponse},
-    sources::helloao::api::{
-        BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
-        BibleApiResponseAvailableTranslations,
-    },
-};
+use crate::core::registry::SourceRegistry;
 use anyhow::Result;
 use clap::Parser;
 use std::path::PathBuf;
@@ -15,7 +9,7 @@ pub struct ListArgs {
     #[arg(short, long, required = false)]
     pub choose: Choose,
     #[arg(short, long, required = false)]
-    pub source: bool,
+    pub source: String,
     #[arg(
         short = 'a',
         long,
@@ -94,28 +88,72 @@ impl WriteArgs for ListArgs {
     }
 }
 /// Returns a list of desired items
-pub async fn get_list(list_args: &ListArgs) -> Result<()> {
+pub async fn get_list(list_args: &ListArgs, registry: &SourceRegistry) -> Result<()> {
+    let source = registry
+        .get(&list_args.source)
+        .unwrap_or_else(|| registry.default_source());
+    let mut output = String::new();
     match list_args.choose {
-        Choose::Translation => BibleApiResponseAvailableTranslations::get(
-            "available_translations",
-            "https://bible.helloao.org/api/available_translations.json",
-            None,
-        )
-        .await?
-        .resolve(list_args),
-        Choose::Dataset => BibleApiResponseAvailableDatasets::get(
-            "available_datasets",
-            "https://bible.helloao.org/api/available_datasets.json",
-            None,
-        )
-        .await?
-        .resolve(list_args),
-        Choose::Commentary => BibleApiResponseAvailableCommentaries::get(
-            "available_commentaries",
-            "https://bible.helloao.org/api/available_commentaries.json",
-            None,
-        )
-        .await?
-        .resolve(list_args),
-    }
+        Choose::Translation => {
+            let translations = source.list_translations(list_args).await?;
+            if list_args.print_to_stdout || list_args.output_path.is_some() {
+                output = if list_args.keep_format {
+                    serde_json::to_string_pretty(&translations)?
+                } else {
+                    translations
+                        .iter()
+                        .map(|t| {
+                            format!(
+                                "{} | {} ({})",
+                                t.id, t.english_name, t.language_english_name
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                };
+            }
+        }
+        Choose::Dataset => {
+            let datasets = source.list_datasets(list_args).await?;
+            if list_args.print_to_stdout || list_args.output_path.is_some() {
+                output = if list_args.keep_format {
+                    serde_json::to_string_pretty(&datasets)?
+                } else {
+                    datasets
+                        .iter()
+                        .map(|t| {
+                            format!(
+                                "{} | {} ({})",
+                                t.id, t.english_name, t.language_english_name
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                };
+            }
+        }
+        Choose::Commentary => {
+            let commentaries = source.list_commentaries(list_args).await?;
+            if list_args.print_to_stdout || list_args.output_path.is_some() {
+                output = if list_args.keep_format {
+                    serde_json::to_string_pretty(&commentaries)?
+                } else {
+                    commentaries
+                        .iter()
+                        .map(|t| {
+                            format!(
+                                "{} | {} ({})",
+                                t.id, t.english_name, t.language_english_name
+                            )
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                };
+            }
+        }
+    };
+    println!("{output}");
+    list_args.write_to(output)?;
+    // Simple output for now (we'll improve formatting later)
+    Ok(())
 }
