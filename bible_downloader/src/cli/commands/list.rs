@@ -1,5 +1,5 @@
 use super::*;
-use crate::core::registry::SourceRegistry;
+use crate::core::{models::NormalizedList, registry::SourceRegistry};
 use anyhow::Result;
 use clap::Parser;
 use std::path::PathBuf;
@@ -92,68 +92,12 @@ pub async fn get_list(list_args: &ListArgs, registry: &SourceRegistry) -> Result
     let source = registry
         .get(&list_args.source)
         .unwrap_or_else(|| registry.default_source());
-    let mut output = String::new();
-    match list_args.choose {
-        Choose::Translation => {
-            let translations = source.list_translations(list_args).await?;
-            if list_args.print_to_stdout || list_args.output_path.is_some() {
-                output = if list_args.keep_format {
-                    serde_json::to_string_pretty(&translations)?
-                } else {
-                    translations
-                        .iter()
-                        .map(|t| {
-                            format!(
-                                "{} | {} ({})",
-                                t.id, t.english_name, t.language_english_name
-                            )
-                        })
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                };
-            }
-        }
-        Choose::Dataset => {
-            let datasets = source.list_datasets(list_args).await?;
-            if list_args.print_to_stdout || list_args.output_path.is_some() {
-                output = if list_args.keep_format {
-                    serde_json::to_string_pretty(&datasets)?
-                } else {
-                    datasets
-                        .iter()
-                        .map(|t| {
-                            format!(
-                                "{} | {} ({})",
-                                t.id, t.english_name, t.language_english_name
-                            )
-                        })
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                };
-            }
-        }
-        Choose::Commentary => {
-            let commentaries = source.list_commentaries(list_args).await?;
-            if list_args.print_to_stdout || list_args.output_path.is_some() {
-                output = if list_args.keep_format {
-                    serde_json::to_string_pretty(&commentaries)?
-                } else {
-                    commentaries
-                        .iter()
-                        .map(|t| {
-                            format!(
-                                "{} | {} ({})",
-                                t.id, t.english_name, t.language_english_name
-                            )
-                        })
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                };
-            }
-        }
-    };
-    println!("{output}");
-    list_args.write_to(output)?;
-    // Simple output for now (we'll improve formatting later)
-    Ok(())
+    let output = match list_args.choose {
+        Choose::Translation => source.list_translations(list_args),
+        Choose::Dataset => source.list_datasets(list_args),
+        Choose::Commentary => source.list_commentaries(list_args),
+    }
+    .await?
+    .format_list(list_args);
+    list_args.write_to(output)
 }

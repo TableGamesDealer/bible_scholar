@@ -1,33 +1,33 @@
-use crate::cli::commands::{ImportArgs, ListArgs};
-use crate::core::master_models::MasterCompleteTranslation;
-use crate::core::models::{NormalizedCommentary, NormalizedDataset, NormalizedTranslation};
-use crate::core::provider::BibleSource;
-use crate::core::provider::BoxFuture;
-use crate::core::traits::ApiResponse;
-use crate::core::traits::GetFromAPI;
-use crate::sources::helloao::api::{
-    BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
-};
-use crate::sources::helloao::{
-    api::BibleApiResponseAvailableTranslations, models::HelloaoCompleteTranslation,
+use crate::{
+    cli::commands::{ImportArgs, ListArgs},
+    core::{
+        master_models::MasterCompleteTranslation,
+        models::NormalizedItem,
+        provider::{BibleSource, BoxFuture},
+        traits::{ApiResponse, GetFromAPI},
+    },
+    sources::helloao::{
+        api::{
+            BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
+            BibleApiResponseAvailableTranslations,
+        },
+        models::HelloaoCompleteTranslation,
+    },
 };
 use anyhow::Result;
-
 #[derive(Default)]
 pub struct HelloaoSource;
 impl BibleSource for HelloaoSource {
     fn id(&self) -> &'static str {
         "helloao"
     }
-
     fn name(&self) -> &'static str {
         "Helloao Bible API"
     }
-
     fn list_translations<'a>(
         &'a self,
         list_args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedTranslation>>> {
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
         let _ = list_args;
         Box::pin(async move {
             let response = BibleApiResponseAvailableTranslations::get(
@@ -36,23 +36,20 @@ impl BibleSource for HelloaoSource {
                 None,
             )
             .await?;
-
-            let normalized: Vec<NormalizedTranslation> = response
+            let normalized: Vec<NormalizedItem> = response
                 .translations
                 .into_iter()
-                .map(|t| NormalizedTranslation::from_helloao(&t, self.id()))
+                .map(|t| NormalizedItem::from_helloao_translation(&t, self.id()))
                 .collect();
-
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
-
             Ok(normalized)
         })
     }
     fn list_commentaries<'a>(
         &'a self,
         list_args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedCommentary>>> {
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
         let _ = list_args;
         Box::pin(async move {
             let response = BibleApiResponseAvailableCommentaries::get(
@@ -61,24 +58,20 @@ impl BibleSource for HelloaoSource {
                 None,
             )
             .await?;
-
-            let normalized: Vec<NormalizedCommentary> = response
+            let normalized: Vec<NormalizedItem> = response
                 .commentaries
                 .into_iter()
-                .map(|t| NormalizedCommentary::from_helloao(&t, self.id()))
+                .map(|t| NormalizedItem::from_helloao_commentary(&t, self.id()))
                 .collect();
-
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
-
             Ok(normalized)
         })
     }
-
     fn list_datasets<'a>(
         &'a self,
         list_args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedDataset>>> {
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
         let _ = list_args;
         Box::pin(async move {
             let response = BibleApiResponseAvailableDatasets::get(
@@ -87,20 +80,16 @@ impl BibleSource for HelloaoSource {
                 None,
             )
             .await?;
-
-            let normalized: Vec<NormalizedDataset> = response
-                .datasets // assuming your struct has .translations
+            let normalized: Vec<NormalizedItem> = response
+                .datasets
                 .into_iter()
-                .map(|t| NormalizedDataset::from_helloao(&t, self.id()))
+                .map(|t| NormalizedItem::from_helloao_dataset(&t, self.id()))
                 .collect();
-
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
-
             Ok(normalized)
         })
     }
-
     fn fetch_complete_translation<'a>(
         &'a self,
         import_args: &'a ImportArgs,
@@ -108,7 +97,6 @@ impl BibleSource for HelloaoSource {
         Box::pin(async move {
             let raw: HelloaoCompleteTranslation =
                 HelloaoCompleteTranslation::get_or_fetch(import_args).await?;
-
             let master: MasterCompleteTranslation = raw.into();
             Ok(master)
         })

@@ -1,9 +1,7 @@
 use crate::{
     cli::commands::{ImportArgs, ListArgs},
     core::{
-        master_models::MasterCompleteTranslation,
-        models::{NormalizedCommentary, NormalizedDataset, NormalizedTranslation},
-        registry::SourceFeature,
+        master_models::MasterCompleteTranslation, models::NormalizedItem, registry::SourceFeature,
     },
 };
 use anyhow::Result;
@@ -15,15 +13,15 @@ pub trait BibleSource: Send + Sync + 'static {
     fn list_translations<'a>(
         &'a self,
         args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedTranslation>>>;
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>>;
     fn list_commentaries<'a>(
         &'a self,
         args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedCommentary>>>;
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>>;
     fn list_datasets<'a>(
         &'a self,
         args: &'a ListArgs,
-    ) -> BoxFuture<'a, Result<Vec<NormalizedDataset>>>;
+    ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>>;
     fn fetch_complete_translation<'a>(
         &'a self,
         import_args: &'a ImportArgs,
