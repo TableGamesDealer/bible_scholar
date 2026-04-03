@@ -1,5 +1,5 @@
 use std::{
-    fmt::Display,
+    fmt::{Debug, Display},
     fs::{self, File},
     io::Write,
     path::PathBuf,
@@ -15,7 +15,7 @@ use crate::{
     core::cache::ApiCache,
 };
 pub trait ApiResponse:
-    Sized + Serialize + DeserializeOwned + Send + Sync + Clone + 'static
+    Sized + Serialize + DeserializeOwned + Debug + Send + Sync + Clone + 'static
 {
     #[allow(async_fn_in_trait)]
     async fn get(cache_key: &str, url: &str, ttl: Option<Duration>) -> Result<Self, Error> {
@@ -173,7 +173,9 @@ impl TextFormat for String {
     }
 }
 #[allow(async_fn_in_trait)]
-pub trait GetFromAPI: 'static + Sized + Send + Sync + Clone + Serialize + DeserializeOwned {
+pub trait GetFromAPI:
+    'static + Sized + Send + Sync + Debug + Clone + Serialize + DeserializeOwned
+{
     async fn get_or_fetch(import_args: &ImportArgs) -> Result<Self> {
         let cache = ApiCache::new()?;
         cache

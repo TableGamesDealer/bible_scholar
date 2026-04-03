@@ -1,7 +1,7 @@
 use chrono::{DateTime, Duration, Utc};
 use directories::ProjectDirs;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use std::path::PathBuf;
+use std::{fmt::Debug, path::PathBuf};
 use tokio::fs;
 const DEFAULT_TTL: Duration = Duration::hours(24);
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -30,7 +30,7 @@ impl ApiCache {
         ttl: Option<Duration>,
     ) -> Result<T, Box<dyn std::error::Error>>
     where
-        T: Serialize + DeserializeOwned + Clone + Send + Sync + 'static,
+        T: Serialize + DeserializeOwned + Debug + Clone + Send + Sync + 'static,
     {
         let ttl = ttl.unwrap_or(self.default_ttl);
         let cache_path = self.get_cache_path(cache_key);
@@ -46,7 +46,12 @@ impl ApiCache {
             println!("Cache for '{cache_key}' expired, refetching...");
         }
         println!("Fetching from API: {url}");
+        println!(
+            "Payload:\n{}",
+            reqwest::get(url).await?.text().await.unwrap()
+        );
         let fresh_data: T = reqwest::get(url).await?.json().await?;
+        println!("{:?}", fresh_data);
         self.save_to_disk(&cache_path, &fresh_data).await?;
         Ok(fresh_data)
     }
