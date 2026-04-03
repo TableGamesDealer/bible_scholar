@@ -1,8 +1,16 @@
 use chrono::{DateTime, Duration, Utc};
 use directories::ProjectDirs;
+use reqwest::Client;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use std::{fmt::Debug, path::PathBuf};
+use std::{fmt::Debug, path::PathBuf, sync::LazyLock};
 use tokio::fs;
+
+pub static HTTP_CLIENT: LazyLock<Client> = LazyLock::new(|| {
+    Client::builder()
+        .user_agent("bible-downloader/0.1.0[](https://github.com/TableGamesDealer/bible_scholar)") // Change to your repo/username
+        .build()
+        .expect("Failed to build HTTP client")
+});
 const DEFAULT_TTL: Duration = Duration::hours(24);
 #[derive(Serialize, Deserialize, Debug, Clone)]
 struct Cached<T> {
@@ -34,24 +42,27 @@ impl ApiCache {
     {
         let ttl = ttl.unwrap_or(self.default_ttl);
         let cache_path = self.get_cache_path(cache_key);
+
         if let Some(cached) = self.load_from_disk::<T>(&cache_path).await? {
             if self.is_valid(&cached, ttl) {
-                println!(
-                    "Cache hit for '{cache_key}' ({}h old) at {}",
-                    (Utc::now() - cached.timestamp).num_hours(),
-                    cache_path.to_string_lossy()
-                );
+                println!("Cache hit for '{cache_key}' ...");
                 return Ok(cached.data);
             }
             println!("Cache for '{cache_key}' expired, refetching...");
         }
+
         println!("Fetching from API: {url}");
-        println!(
-            "Payload:\n{}",
-            reqwest::get(url).await?.text().await.unwrap()
-        );
-        let fresh_data: T = reqwest::get(url).await?.json().await?;
-        println!("{:?}", fresh_data);
+
+        // Use the shared client instead of reqwest::get
+        let fresh_data: T = HTTP_CLIENT
+            .get(url)
+            .send()
+            .await?
+            .error_for_status()? // Good practice
+            .json()
+            .await?;
+
+        println!("Fetched successful");
         self.save_to_disk(&cache_path, &fresh_data).await?;
         Ok(fresh_data)
     }
