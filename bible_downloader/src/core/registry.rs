@@ -1,5 +1,6 @@
+use crate::core::provider::BibleSource;
 use crate::sources::amosamevor::source::AmosamevorSource;
-use crate::{core::provider::BibleSource, sources::helloao::source::HelloaoSource};
+use crate::sources::helloao::source::HelloaoSource;
 use std::collections::HashMap;
 use std::sync::Arc;
 pub struct SourceRegistry {
