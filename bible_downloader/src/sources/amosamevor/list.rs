@@ -1,7 +1,8 @@
 use crate::core::{models::NormalizedItem, traits::ApiResponse};
 use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GitHubDir(Vec<GitHubContentItem>);
+#[serde(transparent)]
+pub struct GitHubDir(pub Vec<GitHubContentItem>);
 impl ApiResponse for GitHubDir {}
 impl GitHubDir {
     pub fn into_items(self) -> Vec<GitHubContentItem> {
@@ -11,7 +12,8 @@ impl GitHubDir {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GitHubContentItem {
     pub name: String,
-    pub download_url: String,
+    #[serde(default)]
+    pub download_url: Option<String>,
     #[serde(flatten)]
     pub _extra: serde_json::Value,
 }
@@ -32,7 +34,7 @@ impl GitHubContentItem {
             name: base_name,
             language_english_name: language_code_to_english(language_code),
             short_name: None,
-            complete_url: self.download_url.clone(),
+            complete_url: self.download_url.clone().unwrap(),
             list_books_url: String::new(),
         }
     }

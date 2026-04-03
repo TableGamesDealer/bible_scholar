@@ -37,7 +37,6 @@ impl BibleSource for AmosamevorSource {
             for lang_item in lang_items {
                 let lang = &lang_item.name;
                 let lang_url = format!("{}/{}", VERSIONS_BASE, lang);
-                println!("list_translations amosamevor");
                 let translations: GitHubDir = GitHubDir::get(
                     &format!("amosamevor_{}_translations", lang),
                     &lang_url,
@@ -76,29 +75,46 @@ impl BibleSource for AmosamevorSource {
             let parts: Vec<&str> = id.splitn(3, '-').collect();
             if parts.len() != 3 || parts[0] != "amosamevor" {
                 return Err(anyhow::anyhow!(
-                    "Invalid amosamevor id format. Expected: amosamevor-<lang>-<translation_id>"
+                    "Invalid amosamevor id format. Expected: amosamevor-<lang>-<kebab-slug>"
                 ));
             }
             let language = parts[1];
-            let translation_slug = parts[2].replace('-', " ");
+            let kebab_slug = parts[2];
+            let filename = kebab_slug
+                .split('-')
+                .map(|word| {
+                    let mut chars = word.chars();
+                    match chars.next() {
+                        Some(first) => first.to_string() + chars.as_str(),
+                        None => String::new(),
+                    }
+                })
+                /*
+                https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/en/AMERICAN%20STANDARD%20VERSION.json
+                https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/EN/AMERICAN%20STANDARD%20VERSION.json
+                            */
+                .collect::<Vec<_>>()
+                .join("%20");
             let url = format!(
                 "https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/{}/{}.json",
-                language, translation_slug
+                language,
+                filename.to_uppercase()
             );
-            println!("Fetching Amosamevor: {} / {}", language, translation_slug);
-            let raw: AmosamevorBible = AmosamevorBible::get(
-                &format!("amosamevor_complete_{}_{}", language, translation_slug),
-                &url,
-                None,
-            )
-            .await?;
+            println!(
+                "Fetching Amosamevor: lang='{}'  slug='{}'  → filename='{}'",
+                language, kebab_slug, filename
+            );
+            let cache_key = format!("amosamevor_complete_{}_{}", language, kebab_slug);
+            let raw: AmosamevorBible = AmosamevorBible::get(&cache_key, &url, None).await?;
             let mut master: MasterCompleteTranslation = raw.into();
             master.translation.id = id.clone();
             master.translation.name = format!(
                 "{} ({})",
-                translation_slug.to_uppercase().replace('-', " "),
+                filename.trim_end_matches(".json"),
                 language.to_uppercase()
             );
+            master.translation.short_name =
+                kebab_slug.split('-').next().unwrap_or("AV").to_uppercase();
             master.translation.language = language.to_string();
             master.translation.language_english_name =
                 crate::sources::amosamevor::list::language_code_to_english(language);

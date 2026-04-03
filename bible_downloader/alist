@@ -1,0 +1,114 @@
+id: amosamevor-af-afrikaans-pwl | name: AFRIKAANS PWL
+id: amosamevor-ar-arabic:-smith--van-dyke | name: ARABIC: SMITH & VAN DYKE
+id: amosamevor-bar-bavarian | name: BAVARIAN
+id: amosamevor-bg-bulgarian | name: BULGARIAN
+id: amosamevor-cs-czech-bkr | name: CZECH BKR
+id: amosamevor-zh-chinese-bible:-union-simplified | name: CHINESE BIBLE: UNION (SIMPLIFIED)
+id: amosamevor-zh-chinese-bible:-union-traditional | name: CHINESE BIBLE: UNION (TRADITIONAL)
+id: amosamevor-zh-中文标准译本-csb-simplified | name: 中文标准译本 (CSB SIMPLIFIED)
+id: amosamevor-zh-中文標準譯本-csb-traditional | name: 中文標準譯本 (CSB TRADITIONAL)
+id: amosamevor-zh-现代标点和合本-cuvmp-simplified | name: 现代标点和合本 (CUVMP SIMPLIFIED)
+id: amosamevor-zh-現代標點和合本-cuvmp-traditional | name: 現代標點和合本 (CUVMP TRADITIONAL)
+id: amosamevor-da-danish | name: DANISH
+id: amosamevor-el-greek-nt:-tischendorf-8th-ed--transliterated | name: GREEK NT: TISCHENDORF 8TH ED. - TRANSLITERATED
+id: amosamevor-el-greek-orthodox-church-1904 | name: GREEK ORTHODOX CHURCH 1904
+id: amosamevor-el-nestle-greek-new-testament-1904 | name: NESTLE GREEK NEW TESTAMENT 1904
+id: amosamevor-el-nestle-greek-new-testament-1904--transliterated | name: NESTLE GREEK NEW TESTAMENT 1904 - TRANSLITERATED
+id: amosamevor-el-rp-byzantine-majority-text-2005 | name: RP BYZANTINE MAJORITY TEXT 2005
+id: amosamevor-el-scrivener-s-textus-receptus-1894--transliterated | name: SCRIVENER'S TEXTUS RECEPTUS (1894) - TRANSLITERATED
+id: amosamevor-el-scrivener-s-textus-receptus-1894 | name: SCRIVENER'S TEXTUS RECEPTUS 1894
+id: amosamevor-el-stephanus-textus-receptus-1550 | name: STEPHANUS TEXTUS RECEPTUS 1550
+id: amosamevor-el-stephens-textus-receptus-1550--transliterated | name: STEPHENS TEXTUS RECEPTUS (1550) - TRANSLITERATED
+id: amosamevor-el-swete-s-septuagint | name: SWETE'S SEPTUAGINT
+id: amosamevor-el-tischendorf-8th-edition | name: TISCHENDORF 8TH EDITION
+id: amosamevor-el-westcott-and-hort-1881 | name: WESTCOTT AND HORT 1881
+id: amosamevor-el-westcott-and-hort-1881--transliterated | name: WESTCOTT AND HORT 1881 - TRANSLITERATED
+id: amosamevor-eo-esperanto | name: ESPERANTO
+id: amosamevor-eu-basque-navarro-labourdin-:-nt | name: BASQUE (NAVARRO-LABOURDIN): NT
+id: amosamevor-en-american-standard-version | name: AMERICAN STANDARD VERSION
+id: amosamevor-en-amplified-bible | name: AMPLIFIED BIBLE
+id: amosamevor-en-anderson-new-testament | name: ANDERSON NEW TESTAMENT
+id: amosamevor-en-aramaic-bible-in-plain-english | name: ARAMAIC BIBLE IN PLAIN ENGLISH
+id: amosamevor-en-berean-literal-bible | name: BEREAN LITERAL BIBLE
+id: amosamevor-en-berean-standard-bible | name: BEREAN STANDARD BIBLE
+id: amosamevor-en-brenton-septuagint-translation | name: BRENTON SEPTUAGINT TRANSLATION
+id: amosamevor-en-catholic-public-domain-version | name: CATHOLIC PUBLIC DOMAIN VERSION
+id: amosamevor-en-christian-standard-bible | name: CHRISTIAN STANDARD BIBLE
+id: amosamevor-en-contemporary-english-version | name: CONTEMPORARY ENGLISH VERSION
+id: amosamevor-en-douay-rheims-bible | name: DOUAY-RHEIMS BIBLE
+id: amosamevor-en-english-revised-version | name: ENGLISH REVISED VERSION
+id: amosamevor-en-english-standard-version | name: ENGLISH STANDARD VERSION
+id: amosamevor-en-god-s-word-translation | name: GOD'S WORD® TRANSLATION
+id: amosamevor-en-godbey-new-testament | name: GODBEY NEW TESTAMENT
+id: amosamevor-en-good-news-translation | name: GOOD NEWS TRANSLATION
+id: amosamevor-en-haweis-new-testament | name: HAWEIS NEW TESTAMENT
+id: amosamevor-en-holman-christian-standard-bible | name: HOLMAN CHRISTIAN STANDARD BIBLE
+id: amosamevor-en-international-standard-version | name: INTERNATIONAL STANDARD VERSION
+id: amosamevor-en-jps-tanakh-1917 | name: JPS TANAKH 1917
+id: amosamevor-en-king-james-bible | name: KING JAMES BIBLE
+id: amosamevor-en-lamsa-bible | name: LAMSA BIBLE
+id: amosamevor-en-legacy-standard-bible | name: LEGACY STANDARD BIBLE
+id: amosamevor-en-literal-standard-version | name: LITERAL STANDARD VERSION
+id: amosamevor-en-mace-new-testament | name: MACE NEW TESTAMENT
+id: amosamevor-en-majority-standard-bible | name: MAJORITY STANDARD BIBLE
+id: amosamevor-en-nasb-1977 | name: NASB 1977
+id: amosamevor-en-nasb-1995 | name: NASB 1995
+id: amosamevor-en-net-bible | name: NET BIBLE
+id: amosamevor-en-new-american-bible | name: NEW AMERICAN BIBLE
+id: amosamevor-en-new-american-standard-bible | name: NEW AMERICAN STANDARD BIBLE
+id: amosamevor-en-new-heart-english-bible | name: NEW HEART ENGLISH BIBLE
+id: amosamevor-en-new-international-version | name: NEW INTERNATIONAL VERSION
+id: amosamevor-en-new-king-james-version | name: NEW KING JAMES VERSION
+id: amosamevor-en-new-living-translation | name: NEW LIVING TRANSLATION
+id: amosamevor-en-new-revised-standard-version | name: NEW REVISED STANDARD VERSION
+id: amosamevor-en-peshitta-holy-bible-translated | name: PESHITTA HOLY BIBLE TRANSLATED
+id: amosamevor-en-smith-s-literal-translation | name: SMITH'S LITERAL TRANSLATION
+id: amosamevor-en-webster-s-bible-translation | name: WEBSTER'S BIBLE TRANSLATION
+id: amosamevor-en-weymouth-new-testament | name: WEYMOUTH NEW TESTAMENT
+id: amosamevor-en-world-english-bible | name: WORLD ENGLISH BIBLE
+id: amosamevor-en-worrell-new-testament | name: WORRELL NEW TESTAMENT
+id: amosamevor-en-worsley-new-testament | name: WORSLEY NEW TESTAMENT
+id: amosamevor-en-young-s-literal-translation | name: YOUNG'S LITERAL TRANSLATION
+id: amosamevor-fi-finnish:-bible-1776 | name: FINNISH: BIBLE (1776)
+id: amosamevor-fr-french:-darby | name: FRENCH: DARBY
+id: amosamevor-fr-french:-louis-segond-1910 | name: FRENCH: LOUIS SEGOND (1910)
+id: amosamevor-fr-french:-martin-1744 | name: FRENCH: MARTIN (1744)
+id: amosamevor-de-german:-luther-1912 | name: GERMAN: LUTHER (1912)
+id: amosamevor-de-german:-modernized | name: GERMAN: MODERNIZED
+id: amosamevor-de-german:-textbibel-1899 | name: GERMAN: TEXTBIBEL (1899)
+id: amosamevor-hr-croatian-bible | name: CROATIAN BIBLE
+id: amosamevor-hu-hungarian:-karoli | name: HUNGARIAN: KAROLI
+id: amosamevor-hy-armenian-western-:-nt | name: ARMENIAN (WESTERN): NT
+id: amosamevor-he-aleppo-codex | name: ALEPPO CODEX
+id: amosamevor-he-westminster-leningrad-codex | name: WESTMINSTER LENINGRAD CODEX
+id: amosamevor-he-wlc-consonants-only | name: WLC (CONSONANTS ONLY)
+id: amosamevor-id-indonesian--terjemahan-lama-tl | name: INDONESIAN - TERJEMAHAN LAMA (TL)
+id: amosamevor-it-italian:-giovanni-diodati-bible-1649 | name: ITALIAN: GIOVANNI DIODATI BIBLE (1649)
+id: amosamevor-it-italian:-riveduta-bible-1927 | name: ITALIAN: RIVEDUTA BIBLE (1927)
+id: amosamevor-ko-korean | name: KOREAN
+id: amosamevor-la-latin:-vulgata-clementina | name: LATIN: VULGATA CLEMENTINA
+id: amosamevor-lt-lithuanian | name: LITHUANIAN
+id: amosamevor-lv-latvian-new-testament | name: LATVIAN NEW TESTAMENT
+id: amosamevor-mi-maori | name: MAORI
+id: amosamevor-nl-dutch-staten-vertaling | name: DUTCH STATEN VERTALING
+id: amosamevor-no-norwegian:-det-norsk-bibelselskap-1930 | name: NORWEGIAN: DET NORSK BIBELSELSKAP (1930)
+id: amosamevor-pt-bíblia-king-james-atualizada-português | name: BÍBLIA KING JAMES ATUALIZADA PORTUGUÊS
+id: amosamevor-pt-portugese-bible | name: PORTUGESE BIBLE
+id: amosamevor-ro-romanian:-cornilescu | name: ROMANIAN: CORNILESCU
+id: amosamevor-ru-russian-koi8r | name: RUSSIAN KOI8R
+id: amosamevor-ru-russian:-synodal-translation-1876 | name: RUSSIAN: SYNODAL TRANSLATION (1876)
+id: amosamevor-sq-albanian | name: ALBANIAN
+id: amosamevor-sv-swedish-1917 | name: SWEDISH (1917)
+id: amosamevor-sw-swahili-nt | name: SWAHILI NT
+id: amosamevor-es-la-biblia-de-las-américas | name: LA BIBLIA DE LAS AMÉRICAS
+id: amosamevor-es-la-nueva-biblia-de-los-hispanos | name: LA NUEVA BIBLIA DE LOS HISPANOS
+id: amosamevor-es-reina-valera-1909 | name: REINA VALERA 1909
+id: amosamevor-es-reina-valera-gómez | name: REINA VALERA GÓMEZ
+id: amosamevor-es-sagradas-escrituras-1569 | name: SAGRADAS ESCRITURAS 1569
+id: amosamevor-es-tagalog:-ang-dating-biblia-1905 | name: TAGALOG: ANG DATING BIBLIA (1905)
+id: amosamevor-th-thai:-from-kjv | name: THAI: FROM KJV
+id: amosamevor-tr-turkish | name: TURKISH
+id: amosamevor-uk-ukrainian:-nt | name: UKRAINIAN: NT
+id: amosamevor-und-kabyle:-nt | name: KABYLE: NT
+id: amosamevor-und-tawallamat-tamajaq-nt | name: TAWALLAMAT TAMAJAQ NT
+id: amosamevor-vi-vietnamese-1934 | name: VIETNAMESE (1934)

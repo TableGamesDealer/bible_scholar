@@ -5,9 +5,13 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::{fmt::Debug, path::PathBuf, sync::LazyLock};
 use tokio::fs;
 
-pub static HTTP_CLIENT: LazyLock<Client> = LazyLock::new(|| {
+static HTTP_CLIENT: LazyLock<Client> = LazyLock::new(|| {
+    let version = env!("CARGO_PKG_VERSION");
+    let ua =
+        format!("bible-downloader/{version} (+https://github.com/TableGamesDealer/bible_scholar)");
+
     Client::builder()
-        .user_agent("bible-downloader/0.1.0[](https://github.com/TableGamesDealer/bible_scholar)") // Change to your repo/username
+        .user_agent(ua)
         .build()
         .expect("Failed to build HTTP client")
 });
@@ -31,40 +35,51 @@ impl ApiCache {
             default_ttl: DEFAULT_TTL,
         })
     }
-    pub async fn get_or_fetch<T>(
+    pub async fn get_or_fetch<
+        T: Serialize + DeserializeOwned + Debug + Clone + Send + Sync + 'static,
+    >(
         &self,
         cache_key: &str,
         url: &str,
         ttl: Option<Duration>,
-    ) -> Result<T, Box<dyn std::error::Error>>
-    where
-        T: Serialize + DeserializeOwned + Debug + Clone + Send + Sync + 'static,
-    {
+    ) -> Result<T, Box<dyn std::error::Error>> {
         let ttl = ttl.unwrap_or(self.default_ttl);
         let cache_path = self.get_cache_path(cache_key);
-
         if let Some(cached) = self.load_from_disk::<T>(&cache_path).await? {
             if self.is_valid(&cached, ttl) {
-                println!("Cache hit for '{cache_key}' ...");
+                println!("Cache hit for '{cache_key}' {} ...", cache_path.display());
                 return Ok(cached.data);
             }
             println!("Cache for '{cache_key}' expired, refetching...");
         }
-
         println!("Fetching from API: {url}");
-
-        // Use the shared client instead of reqwest::get
-        let fresh_data: T = HTTP_CLIENT
-            .get(url)
-            .send()
-            .await?
-            .error_for_status()? // Good practice
-            .json()
-            .await?;
+        let fresh_data = match HTTP_CLIENT.get(url).send().await {
+            Ok(a) => a,
+            Err(e) => panic!("error: {}", e,),
+        };
+        let fooo = match fresh_data.error_for_status() {
+            Ok(a) => a,
+            Err(e) => panic!("error: {}", e,),
+        };
+        let bar = match fooo.json().await {
+            Ok(a) => a,
+            Err(e) => panic!(
+                "error: {}\n{}",
+                e,
+                HTTP_CLIENT
+                    .get(url)
+                    .send()
+                    .await?
+                    .error_for_status()?
+                    .text()
+                    .await
+                    .unwrap()
+            ),
+        };
 
         println!("Fetched successful");
-        self.save_to_disk(&cache_path, &fresh_data).await?;
-        Ok(fresh_data)
+        self.save_to_disk(&cache_path, &bar).await?;
+        Ok(bar)
     }
     fn get_cache_path(&self, key: &str) -> PathBuf {
         let cache_dir = self.project_dirs.cache_dir();

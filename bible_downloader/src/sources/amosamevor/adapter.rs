@@ -8,11 +8,11 @@ impl From<AmosamevorBible> for MasterCompleteTranslation {
         // For simplicity, we can sort by a known order or use a static map.
         // Here is a minimal version – improve with a proper book list later.
 
-        let book_order: Vec<&str> = vec![
-            "Genesis",
-            "Exodus",
-            "Leviticus", /* ... all 66 books ... */
-        ];
+        // let book_order: Vec<&str> = vec![
+        //     "Genesis",
+        //     "Exodus",
+        //     "Leviticus", /* ... all 66 books ... */
+        // ];
 
         for (book_name, chapters_map) in raw.books {
             let mut master_book = MasterBook {
@@ -66,11 +66,11 @@ impl From<AmosamevorBible> for MasterCompleteTranslation {
             }
 
             master_book.total_number_of_verses = total_verses;
-            master_book.order = book_order
-                .iter()
-                .position(|&b| b == book_name.as_str())
-                .unwrap_or(0) as i64
-                + 1;
+            // master_book.order = book_order
+            //     .iter()
+            //     .position(|&b| b == book_name.as_str())
+            //     .unwrap_or(0) as i64
+            //     + 1;
 
             books.push(master_book);
         }
