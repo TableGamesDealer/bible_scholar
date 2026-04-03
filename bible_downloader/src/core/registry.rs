@@ -1,3 +1,4 @@
+use crate::sources::amosamevor::source::AmosamevorSource;
 use crate::{core::provider::BibleSource, sources::helloao::source::HelloaoSource};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -10,7 +11,7 @@ impl Default for SourceRegistry {
             sources: HashMap::new(),
         };
         reg.register(Arc::new(HelloaoSource));
-        // reg.register(Arc::new(OtherSource::new())); // future
+        reg.register(Arc::new(AmosamevorSource));
         reg
     }
 }
@@ -26,8 +27,11 @@ impl SourceRegistry {
         self.get("helloao")
             .expect("helloao source must be registered")
     }
-    pub fn list_sources(&'static self) -> Vec<&'static str> {
+    pub fn list_sources(&self) -> Vec<&str> {
         self.sources.keys().map(|s| s.as_str()).collect()
+    }
+    pub fn source_names(&self) -> String {
+        self.list_sources().join(", ")
     }
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

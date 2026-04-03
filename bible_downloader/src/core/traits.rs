@@ -172,11 +172,10 @@ impl TextFormat for String {
         self.clone()
     }
 }
+#[allow(async_fn_in_trait)]
 pub trait GetFromAPI: 'static + Sized + Send + Sync + Clone + Serialize + DeserializeOwned {
-    #[allow(async_fn_in_trait)]
     async fn get_or_fetch(import_args: &ImportArgs) -> Result<Self> {
         let cache = ApiCache::new()?;
-
         cache
             .get_or_fetch(
                 &Self::make_cache_key(&import_args.translation_id),
@@ -185,6 +184,13 @@ pub trait GetFromAPI: 'static + Sized + Send + Sync + Clone + Serialize + Deseri
             )
             .await
             .map_err(|x| anyhow!("Could not fetch {}\n{}", import_args.translation_id, x))
+    }
+    async fn get_or_fetch_list(import_args: &ListArgs) -> Result<Self> {
+        let cache = ApiCache::new()?;
+        cache
+            .get_or_fetch(&Self::make_cache_key("Foo"), &Self::make_url("Bar"), None)
+            .await
+            .map_err(|x| anyhow!("Could not fetch {}\n{}", "Baz", x))
     }
     fn make_cache_key(translation_id: &str) -> String;
     fn make_url(translation_id: &str) -> String;

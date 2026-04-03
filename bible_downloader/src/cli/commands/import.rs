@@ -11,7 +11,7 @@ pub struct ImportArgs {
     #[arg(short, long, required = false)]
     pub choose: Choose,
     /// Choose which source to get from [TODO: does nothing]
-    #[arg(short, long, required = false)]
+    #[arg(short, long, default_value = "helloao")]
     pub source: String,
     /// ID to get specific translation
     #[arg(short, long, required = true)]

@@ -1,5 +1,6 @@
 use std::path::PathBuf;
 
+use anyhow::Result;
 use clap::Parser;
 
 #[derive(Parser, Debug)]
@@ -9,4 +10,8 @@ pub struct InitArgs {
     /// [default = current working directory.]
     #[arg(short, long, required = false)]
     pub path: PathBuf,
+}
+pub async fn run_init(init_args: InitArgs) -> Result<()> {
+    let _ = init_args;
+    Ok(())
 }

@@ -27,7 +27,7 @@ pub trait BibleSource: Send + Sync + 'static {
         import_args: &'a ImportArgs,
     ) -> BoxFuture<'a, Result<MasterCompleteTranslation>>;
     fn supports_feature(&self, _feature: SourceFeature) -> bool {
-        false
+        true
     }
 }
 pub struct OutputFormat;

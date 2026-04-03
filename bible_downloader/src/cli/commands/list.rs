@@ -8,7 +8,7 @@ use std::path::PathBuf;
 pub struct ListArgs {
     #[arg(short, long, required = false)]
     pub choose: Choose,
-    #[arg(short, long, required = false)]
+    #[arg(short, long, default_value = "helloao")]
     pub source: String,
     #[arg(
         short = 'a',

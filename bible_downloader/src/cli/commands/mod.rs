@@ -1,20 +1,21 @@
 mod clean;
-pub use clean::*;
 mod export;
-pub use export::*;
 mod format;
-pub use format::*;
 mod import;
-pub use import::*;
 mod info;
-pub use info::*;
 mod init;
-pub use init::*;
 mod list;
-pub use list::*;
 mod sync;
-pub use sync::*;
 mod workspace;
+
+pub use clean::*;
+pub use export::*;
+pub use format::*;
+pub use import::*;
+pub use info::*;
+pub use init::*;
+pub use list::*;
+pub use sync::*;
 pub use workspace::*;
 
 use crate::{cli::args::Choose, core::traits::WriteArgs};
