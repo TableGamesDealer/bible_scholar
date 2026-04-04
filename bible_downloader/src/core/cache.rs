@@ -81,6 +81,56 @@ impl ApiCache {
         self.save_to_disk(&cache_path, &bar).await?;
         Ok(bar)
     }
+    /// Fetch raw JSON text (bypasses typed deserialization to preserve top-level key order)
+    pub async fn get_raw_text(&self, cache_key: &str, url: &str) -> anyhow::Result<String> {
+        let cache_path = self.get_cache_path(cache_key);
+
+        // Try cache first
+        if let Some(cached_text) = self.load_raw_text_from_disk(&cache_path).await? {
+            println!("Cache hit for raw text '{cache_key}'");
+            return Ok(cached_text);
+        }
+
+        println!("Fetching raw JSON from: {url}");
+        let response = HTTP_CLIENT
+            .get(url)
+            .send()
+            .await
+            .map_err(|e| anyhow::anyhow!("Failed to fetch {}: {}", url, e))?;
+
+        let text = response
+            .text()
+            .await
+            .map_err(|e| anyhow::anyhow!("Failed to read response text from {}: {}", url, e))?;
+
+        // Save raw text to cache
+        self.save_raw_text_to_disk(&cache_path, &text).await?;
+
+        Ok(text)
+    }
+
+    async fn load_raw_text_from_disk(
+        &self,
+        path: &std::path::PathBuf,
+    ) -> anyhow::Result<Option<String>> {
+        if !path.exists() {
+            return Ok(None);
+        }
+        let content = tokio::fs::read_to_string(path).await?;
+        Ok(Some(content))
+    }
+
+    async fn save_raw_text_to_disk(
+        &self,
+        path: &std::path::PathBuf,
+        text: &str,
+    ) -> anyhow::Result<()> {
+        if let Some(parent) = path.parent() {
+            tokio::fs::create_dir_all(parent).await?;
+        }
+        tokio::fs::write(path, text).await?;
+        Ok(())
+    }
     fn get_cache_path(&self, key: &str) -> PathBuf {
         let cache_dir = self.project_dirs.cache_dir();
         cache_dir.join(format!("{key}.json"))

@@ -1,91 +1,69 @@
 use crate::core::master_models::*;
 use crate::sources::amosamevor::models::AmosamevorBible;
+use serde_json::Value;
 impl From<AmosamevorBible> for MasterCompleteTranslation {
     fn from(raw: AmosamevorBible) -> Self {
-        let mut books = vec![];
-
-        // You need a canonical book order + standard names.
-        // For simplicity, we can sort by a known order or use a static map.
-        // Here is a minimal version – improve with a proper book list later.
-
-        // let book_order: Vec<&str> = vec![
-        //     "Genesis",
-        //     "Exodus",
-        //     "Leviticus", /* ... all 66 books ... */
-        // ];
-
-        for (book_name, chapters_map) in raw.books {
+        let mut master_books = Vec::new();
+        for (book_idx, (book_name, chapters_val)) in raw.books.into_iter().enumerate() {
             let mut master_book = MasterBook {
-                id: book_name.clone(), // or normalize to OSIS
+                id: book_name.clone(),
                 name: book_name.clone(),
                 common_name: book_name.clone(),
                 title: book_name.clone(),
-                order: 0, // TODO: map to real order
-                number_of_chapters: chapters_map.len() as i64,
+                order: (book_idx + 1) as i64,
+                number_of_chapters: 0,
                 total_number_of_verses: 0,
-                chapters: vec![],
+                chapters: Vec::new(),
             };
-
             let mut total_verses = 0i64;
-
-            // Sort chapters numerically
-            let mut chapter_nums: Vec<_> = chapters_map.keys().collect();
-            chapter_nums.sort_by_key(|k| k.parse::<i64>().unwrap_or(0));
-
-            for ch_str in chapter_nums {
-                let verses_map = &chapters_map[ch_str];
-                let chapter_num = ch_str.parse::<i64>().unwrap_or(0);
-
-                let mut master_chapters = vec![];
-
-                let mut verse_nums: Vec<_> = verses_map.keys().collect();
-                verse_nums.sort_by_key(|k| k.parse::<i64>().unwrap_or(0));
-
-                for v_str in verse_nums {
-                    let text = verses_map[v_str].clone();
-                    let verse_num = v_str.parse::<i64>().unwrap_or(0);
-
-                    master_chapters.push(MasterContent {
-                        type_field: "verse".to_string(),
-                        number: Some(verse_num),
-                        content: vec![serde_json::Value::String(text)],
+            if let Value::Object(chapters_map) = chapters_val {
+                master_book.number_of_chapters = chapters_map.len() as i64;
+                let mut chapter_entries: Vec<_> = chapters_map.into_iter().collect();
+                chapter_entries.sort_by_key(|(ch, _)| ch.parse::<i64>().unwrap_or(i64::MAX));
+                for (ch_str, verses_val) in chapter_entries {
+                    let chapter_num = ch_str.parse::<i64>().unwrap_or(0);
+                    let mut verse_contents = Vec::new();
+                    if let Value::Object(verses_map) = verses_val {
+                        let mut verse_entries: Vec<_> = verses_map.into_iter().collect();
+                        verse_entries.sort_by_key(|(v, _)| v.parse::<i64>().unwrap_or(i64::MAX));
+                        for (v_str, text_val) in verse_entries {
+                            let verse_num = v_str.parse::<i64>().unwrap_or(0);
+                            let text = match text_val {
+                                Value::String(s) => s,
+                                other => other.to_string(),
+                            };
+                            verse_contents.push(MasterContent {
+                                type_field: "verse".to_string(),
+                                number: Some(verse_num),
+                                content: vec![Value::String(text)],
+                            });
+                            total_verses += 1;
+                        }
+                    }
+                    master_book.chapters.push(MasterChapter {
+                        number_of_verses: verse_contents.len() as i64,
+                        this_chapter_audio_links: MasterThisChapterAudioLinks {},
+                        chapter: MasterChapter2 {
+                            number: chapter_num,
+                            content: verse_contents,
+                            footnotes: vec![],
+                        },
                     });
-
-                    total_verses += 1;
                 }
-
-                master_book.chapters.push(MasterChapter {
-                    number_of_verses: verses_map.len() as i64,
-                    this_chapter_audio_links: MasterThisChapterAudioLinks {},
-                    chapter: MasterChapter2 {
-                        number: chapter_num,
-                        content: master_chapters, // your current MasterContent expects this shape
-                        footnotes: vec![],
-                    },
-                });
             }
-
             master_book.total_number_of_verses = total_verses;
-            // master_book.order = book_order
-            //     .iter()
-            //     .position(|&b| b == book_name.as_str())
-            //     .unwrap_or(0) as i64
-            //     + 1;
-
-            books.push(master_book);
+            master_books.push(master_book);
         }
-
         MasterCompleteTranslation {
             translation: MasterTranslation {
-                id: "amosamevor-unknown".to_string(), // improve with metadata when available
-                name: "Amosamevor Import".to_string(),
+                id: "amosamevor-unknown".to_string(),
+                name: "Amosamevor Bible".to_string(),
                 short_name: "AV".to_string(),
                 language: "en".to_string(),
                 language_english_name: "English".to_string(),
-                // fill other fields reasonably or make them optional later
                 ..Default::default()
             },
-            books,
+            books: master_books,
         }
     }
 }

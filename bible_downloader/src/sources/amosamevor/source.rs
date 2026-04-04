@@ -105,8 +105,13 @@ impl BibleSource for AmosamevorSource {
                 language, kebab_slug, filename
             );
             let cache_key = format!("amosamevor_complete_{}_{}", language, kebab_slug);
-            let raw: AmosamevorBible = AmosamevorBible::get(&cache_key, &url, None).await?;
-            let mut master: MasterCompleteTranslation = raw.into();
+            let cache = crate::core::cache::ApiCache::new()?;
+            let json_text = cache.get_raw_text(&cache_key, &url).await?;
+
+            let raw_bible = AmosamevorBible::from_raw_json(json_text)?;
+            let mut master: MasterCompleteTranslation = raw_bible.into();
+
+            // Your existing metadata overrides
             master.translation.id = id.clone();
             master.translation.name = format!(
                 "{} ({})",
@@ -118,6 +123,7 @@ impl BibleSource for AmosamevorSource {
             master.translation.language = language.to_string();
             master.translation.language_english_name =
                 crate::sources::amosamevor::list::language_code_to_english(language);
+
             Ok(master)
         })
     }

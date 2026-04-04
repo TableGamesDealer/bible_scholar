@@ -10,7 +10,7 @@ directories = "6.0.0"
 indicatif = "0.18.4"
 reqwest = { version = "0.12.28", features = ["json", "rustls-tls"] }
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
+serde_json = { version = "1.0.149", features = ["preserve_order"] }
 tokio = { version = "1.50.0", features = ["full"] }
 toml = "1.1.0"
 tower-lsp = "0.20.0"
@@ -22,3 +22,4 @@ futures-util = "0.3.32"
 chrono = { version = "0.4.44", features = ["serde"] }
 usfm3 = "0.1.9"
 async-trait = "0.1.89"
+indexmap = { version = "2.13.1", features = ["serde"] }

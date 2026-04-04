@@ -1,23 +1,30 @@
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
-
-use crate::core::traits::ApiResponse;
-#[derive(Debug, Clone, Serialize, Deserialize)]
+use anyhow::Result;
+use serde_json::Value;
+#[derive(Debug, Clone)]
 pub struct AmosamevorBible {
-    // Top-level: book_name -> { chapter_str -> { verse_str -> String } }
-    #[serde(flatten)]
-    pub books: HashMap<String, HashMap<String, HashMap<String, String>>>,
+    /// List of (book_name, chapters_object) — order is preserved from JSON
+    pub books: Vec<(String, Value)>,
 }
-impl ApiResponse for AmosamevorBible {}
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AmosamevorBibleWithMeta {
-    pub metadata: Option<AmosamevorMetadata>,
-    #[serde(flatten)]
-    pub books: HashMap<String, HashMap<String, HashMap<String, String>>>,
+impl AmosamevorBible {
+    /// Parse raw JSON text directly into ordered book list
+    pub fn from_raw_json(json_text: String) -> Result<Self> {
+        let value: Value = serde_json::from_str(&json_text)
+            .map_err(|e| anyhow::anyhow!("Failed to parse Amosamevor JSON: {}", e))?;
+        let mut books = Vec::new();
+        if let Value::Object(map) = value {
+            for (book_name, chapters_val) in map {
+                books.push((book_name, chapters_val));
+            }
+        }
+        Ok(AmosamevorBible { books })
+    }
 }
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct AmosamevorMetadata {
+#[derive(Debug, Clone)]
+pub struct OrderedAmosamevorBible {
+    pub books: Vec<OrderedBook>,
+}
+#[derive(Debug, Clone)]
+pub struct OrderedBook {
     pub name: String,
-    pub abbreviation: Option<String>,
-    pub language: Option<String>,
+    pub chapters: Value,
 }
