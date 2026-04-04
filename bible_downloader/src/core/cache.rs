@@ -82,13 +82,22 @@ impl ApiCache {
         Ok(bar)
     }
     /// Fetch raw JSON text (bypasses typed deserialization to preserve top-level key order)
-    pub async fn get_raw_text(&self, cache_key: &str, url: &str) -> anyhow::Result<String> {
+    pub async fn get_or_fetch_raw_text(
+        &self,
+        cache_key: &str,
+        url: &str,
+        ttl: Option<Duration>,
+    ) -> anyhow::Result<String> {
+        let ttl = ttl.unwrap_or(self.default_ttl);
         let cache_path = self.get_cache_path(cache_key);
 
-        // Try cache first
-        if let Some(cached_text) = self.load_raw_text_from_disk(&cache_path).await? {
-            println!("Cache hit for raw text '{cache_key}'");
-            return Ok(cached_text);
+        // Try cache first with TTL check
+        if let Some(cached) = self.load_raw_cached_from_disk(&cache_path).await? {
+            if self.is_valid(&cached, ttl) {
+                println!("Cache hit for raw text '{cache_key}'");
+                return Ok(cached.data);
+            }
+            println!("Cache for raw text '{cache_key}' expired, refetching...");
         }
 
         println!("Fetching raw JSON from: {url}");
@@ -103,32 +112,35 @@ impl ApiCache {
             .await
             .map_err(|e| anyhow::anyhow!("Failed to read response text from {}: {}", url, e))?;
 
-        // Save raw text to cache
-        self.save_raw_text_to_disk(&cache_path, &text).await?;
+        // Save with timestamp wrapper
+        self.save_raw_cached_to_disk(&cache_path, &text).await?;
 
         Ok(text)
     }
-
-    async fn load_raw_text_from_disk(
+    async fn load_raw_cached_from_disk(
         &self,
-        path: &std::path::PathBuf,
-    ) -> anyhow::Result<Option<String>> {
+        path: &PathBuf,
+    ) -> anyhow::Result<Option<Cached<String>>> {
         if !path.exists() {
             return Ok(None);
         }
         let content = tokio::fs::read_to_string(path).await?;
-        Ok(Some(content))
+        let cached: Cached<String> = serde_json::from_str(&content)
+            .map_err(|e| anyhow::anyhow!("Failed to deserialize cached raw text: {}", e))?;
+        Ok(Some(cached))
     }
-
-    async fn save_raw_text_to_disk(
-        &self,
-        path: &std::path::PathBuf,
-        text: &str,
-    ) -> anyhow::Result<()> {
+    async fn save_raw_cached_to_disk(&self, path: &PathBuf, text: &str) -> anyhow::Result<()> {
         if let Some(parent) = path.parent() {
             tokio::fs::create_dir_all(parent).await?;
         }
-        tokio::fs::write(path, text).await?;
+
+        let cached = Cached {
+            data: text.to_string(),
+            timestamp: Utc::now(),
+        };
+
+        let json = serde_json::to_string_pretty(&cached)?;
+        tokio::fs::write(path, json).await?;
         Ok(())
     }
     fn get_cache_path(&self, key: &str) -> PathBuf {

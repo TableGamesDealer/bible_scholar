@@ -1,6 +1,7 @@
 use crate::{
-    cli::commands::{ImportArgs, ListArgs},
+    cli::commands::ImportArgs,
     core::{
+        cache::ApiCache,
         master_models::MasterCompleteTranslation,
         models::NormalizedItem,
         provider::{BibleSource, BoxFuture},
@@ -9,9 +10,8 @@ use crate::{
     sources::amosamevor::{list::GitHubDir, models::AmosamevorBible},
 };
 use anyhow::Result;
-use serde::{Deserialize, Serialize};
 const VERSIONS_BASE: &str = "https://api.github.com/repos/Amosamevor/Bible-json/contents/versions";
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy)]
 pub struct AmosamevorSource;
 impl BibleSource for AmosamevorSource {
     fn id(&self) -> &'static str {
@@ -22,9 +22,8 @@ impl BibleSource for AmosamevorSource {
     }
     fn list_translations<'a>(
         &'a self,
-        list_args: &'a ListArgs,
+        _list_args: &'a crate::cli::commands::ListArgs,
     ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
-        let _ = list_args;
         Box::pin(async move {
             let langs: GitHubDir =
                 GitHubDir::get("amosamevor_versions", VERSIONS_BASE, None).await?;
@@ -56,13 +55,13 @@ impl BibleSource for AmosamevorSource {
     }
     fn list_commentaries<'a>(
         &'a self,
-        _list_args: &'a ListArgs,
+        _list_args: &'a crate::cli::commands::ListArgs,
     ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
         Box::pin(async { Ok(vec![]) })
     }
     fn list_datasets<'a>(
         &'a self,
-        _list_args: &'a ListArgs,
+        _list_args: &'a crate::cli::commands::ListArgs,
     ) -> BoxFuture<'a, Result<Vec<NormalizedItem>>> {
         Box::pin(async { Ok(vec![]) })
     }
@@ -80,42 +79,37 @@ impl BibleSource for AmosamevorSource {
             }
             let language = parts[1];
             let kebab_slug = parts[2];
+            // Proper title-case + %20 encoding for GitHub raw URLs
             let filename = kebab_slug
                 .split('-')
                 .map(|word| {
                     let mut chars = word.chars();
                     match chars.next() {
-                        Some(first) => first.to_string() + chars.as_str(),
+                        Some(first) => first.to_ascii_uppercase().to_string() + chars.as_str(),
                         None => String::new(),
                     }
                 })
-                /*
-                https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/en/AMERICAN%20STANDARD%20VERSION.json
-                https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/EN/AMERICAN%20STANDARD%20VERSION.json
-                            */
                 .collect::<Vec<_>>()
                 .join("%20");
-            let url = format!(
+            let mut master: MasterCompleteTranslation = AmosamevorBible::from_raw_json(
+                ApiCache::new()?
+                    .get_or_fetch_raw_text(
+                        &format!("amosamevor_complete_{}_{}", language, kebab_slug),
+                        &format!(
                 "https://raw.githubusercontent.com/Amosamevor/Bible-json/main/versions/{}/{}.json",
                 language,
                 filename.to_uppercase()
-            );
-            println!(
-                "Fetching Amosamevor: lang='{}'  slug='{}'  → filename='{}'",
-                language, kebab_slug, filename
-            );
-            let cache_key = format!("amosamevor_complete_{}_{}", language, kebab_slug);
-            let cache = crate::core::cache::ApiCache::new()?;
-            let json_text = cache.get_raw_text(&cache_key, &url).await?;
-
-            let raw_bible = AmosamevorBible::from_raw_json(json_text)?;
-            let mut master: MasterCompleteTranslation = raw_bible.into();
-
-            // Your existing metadata overrides
+            ),
+                        None,
+                    )
+                    .await?,
+            )?
+            .into();
+            // Metadata overrides
             master.translation.id = id.clone();
             master.translation.name = format!(
                 "{} ({})",
-                filename.trim_end_matches(".json"),
+                filename.trim_end_matches(".json").replace("%20", " "),
                 language.to_uppercase()
             );
             master.translation.short_name =
@@ -123,7 +117,6 @@ impl BibleSource for AmosamevorSource {
             master.translation.language = language.to_string();
             master.translation.language_english_name =
                 crate::sources::amosamevor::list::language_code_to_english(language);
-
             Ok(master)
         })
     }
