@@ -31,7 +31,7 @@ impl BibleSource for HelloaoSource {
         let _ = list_args;
         Box::pin(async move {
             let response = BibleApiResponseAvailableTranslations::get(
-                "available_translations",
+                "helloao_translations",
                 "https://bible.helloao.org/api/available_translations.json",
                 None,
             )
