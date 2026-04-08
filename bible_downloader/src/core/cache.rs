@@ -17,9 +17,15 @@ static HTTP_CLIENT: LazyLock<Client> = LazyLock::new(|| {
 });
 const DEFAULT_TTL: Duration = Duration::hours(24);
 #[derive(Serialize, Deserialize, Debug, Clone)]
-struct Cached<T> {
+pub struct Cached<T> {
     data: T,
     timestamp: DateTime<Utc>,
+}
+
+impl<T> Cached<T> {
+    pub fn get_data(&self) -> &T {
+        &self.data
+    }
 }
 pub struct ApiCache {
     project_dirs: ProjectDirs,
@@ -143,11 +149,11 @@ impl ApiCache {
         tokio::fs::write(path, json).await?;
         Ok(())
     }
-    fn get_cache_path(&self, key: &str) -> PathBuf {
+    pub fn get_cache_path(&self, key: &str) -> PathBuf {
         let cache_dir = self.project_dirs.cache_dir();
         cache_dir.join(format!("{key}.json"))
     }
-    async fn load_from_disk<T: DeserializeOwned>(
+    pub async fn load_from_disk<T: DeserializeOwned>(
         &self,
         path: &PathBuf,
     ) -> Result<Option<Cached<T>>, Box<dyn std::error::Error>> {
@@ -161,7 +167,7 @@ impl ApiCache {
     fn is_valid<T>(&self, cached: &Cached<T>, ttl: Duration) -> bool {
         Utc::now() - cached.timestamp < ttl
     }
-    async fn save_to_disk<T: Serialize>(
+    pub async fn save_to_disk<T: Serialize>(
         &self,
         path: &PathBuf,
         data: &T,

@@ -1,4 +1,5 @@
 use crate::cli::commands::ListArgs;
+use crate::core::traits::GetEnglishName;
 use crate::sources::helloao::api::{Commentary, Dataset, Translation};
 use serde::{Deserialize, Serialize};
 
@@ -13,6 +14,8 @@ pub struct NormalizedItem {
     pub short_name: Option<String>, // only used by translations
     pub complete_url: String,
     pub list_books_url: String,
+    pub original_filename: String,
+    pub raw_download_url: String,
 }
 
 impl NormalizedItem {
@@ -53,6 +56,8 @@ impl NormalizedItem {
             short_name: Some(trans.shortName.clone()),
             complete_url: trans.completeTranslationApiLink.clone(),
             list_books_url: trans.listOfBooksApiLink.clone(),
+            original_filename: trans.get_url().split("/").last().unwrap().into(),
+            raw_download_url: trans.get_url(),
         }
     }
 
@@ -66,6 +71,8 @@ impl NormalizedItem {
             short_name: None,
             complete_url: comms.website.clone(),
             list_books_url: comms.listOfBooksApiLink.clone(),
+            original_filename: comms.get_url().split("/").last().unwrap().into(),
+            raw_download_url: comms.get_url(),
         }
     }
 
@@ -79,6 +86,8 @@ impl NormalizedItem {
             short_name: None,
             complete_url: datas.website.clone(),
             list_books_url: datas.listOfBooksApiLink.clone(),
+            original_filename: datas.get_url().split("/").last().unwrap().into(),
+            raw_download_url: datas.get_url(),
         }
     }
 }

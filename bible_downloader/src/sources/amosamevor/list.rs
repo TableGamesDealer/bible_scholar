@@ -1,4 +1,7 @@
-use crate::core::{models::NormalizedItem, traits::ApiResponse};
+use crate::{
+    core::{models::NormalizedItem, traits::ApiResponse},
+    sources::amosamevor::source::AmosamevorSource,
+};
 use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(transparent)]
@@ -20,39 +23,34 @@ pub struct GitHubContentItem {
 impl GitHubContentItem {
     pub fn to_normalized(&self, source_id: &str, language_code: &str) -> NormalizedItem {
         let base_name = self.name.trim_end_matches(".json").trim().to_string();
-        let id = base_name
+
+        // Create a clean, URL-safe ID while preserving readability
+        let slug = base_name
             .to_lowercase()
-            .replace([' ', '®', '’', '\'', '(', ')', '&', '#', '.'], "-")
+            .replace(
+                [
+                    ' ', '®', '’', '\'', '(', ')', '&', '#', '.', ':', '–', '—', ',',
+                ],
+                "-",
+            )
             .replace("--", "-")
+            .replace("--", "-") // catch double replacements
             .trim_matches('-')
             .to_string();
-        let full_id = format!("amosamevor-{}-{}", language_code, id);
+
+        let full_id = format!("amosamevor-{}-{}", language_code, slug);
+
         NormalizedItem {
             source_id: source_id.to_string(),
             id: full_id,
             english_name: base_name.clone(),
             name: base_name,
-            language_english_name: language_code_to_english(language_code),
+            language_english_name: AmosamevorSource::language_code_to_english(language_code),
             short_name: None,
-            complete_url: self.download_url.clone().unwrap(),
+            complete_url: self.download_url.clone().unwrap_or_default(),
             list_books_url: String::new(),
+            original_filename: self.name.trim_end_matches(".json").to_string(),
+            raw_download_url: self.download_url.clone().unwrap_or_default(),
         }
-    }
-}
-pub fn language_code_to_english(code: &str) -> String {
-    match code.to_lowercase().as_str() {
-        "en" => "English".into(),
-        "es" => "Spanish".into(),
-        "de" => "German".into(),
-        "fr" => "French".into(),
-        "zh" => "Chinese".into(),
-        "pt" => "Portuguese".into(),
-        "ru" => "Russian".into(),
-        "it" => "Italian".into(),
-        "ko" => "Korean".into(),
-        "ar" => "Arabic".into(),
-        "he" => "Hebrew".into(),
-        "af" => "Afrikaans".into(),
-        _ => code.to_uppercase(),
     }
 }

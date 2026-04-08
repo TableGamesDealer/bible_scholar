@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Result, anyhow};
 use serde_json::Value;
 #[derive(Debug, Clone)]
 pub struct AmosamevorBible {
@@ -8,8 +8,12 @@ pub struct AmosamevorBible {
 impl AmosamevorBible {
     /// Parse raw JSON text directly into ordered book list
     pub fn from_raw_json(json_text: String) -> Result<Self> {
-        let value: Value = serde_json::from_str(&json_text)
-            .map_err(|e| anyhow::anyhow!("Failed to parse Amosamevor JSON: {}", e))?;
+        let value: Value = match serde_json::from_str(&json_text)
+            .map_err(|e| anyhow!("Failed to parse Amosamevor JSON: {}", e))
+        {
+            Ok(a) => a,
+            Err(e) => Err(anyhow!("{}\n{}", e, json_text))?,
+        };
         let mut books = Vec::new();
         if let Value::Object(map) = value {
             for (book_name, chapters_val) in map {

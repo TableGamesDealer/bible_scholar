@@ -1,114 +1,1256 @@
-id: amosamevor-af-afrikaans-pwl | name: AFRIKAANS PWL
-id: amosamevor-ar-arabic:-smith--van-dyke | name: ARABIC: SMITH & VAN DYKE
-id: amosamevor-bar-bavarian | name: BAVARIAN
-id: amosamevor-bg-bulgarian | name: BULGARIAN
-id: amosamevor-cs-czech-bkr | name: CZECH BKR
-id: amosamevor-zh-chinese-bible:-union-simplified | name: CHINESE BIBLE: UNION (SIMPLIFIED)
-id: amosamevor-zh-chinese-bible:-union-traditional | name: CHINESE BIBLE: UNION (TRADITIONAL)
-id: amosamevor-zh-中文标准译本-csb-simplified | name: 中文标准译本 (CSB SIMPLIFIED)
-id: amosamevor-zh-中文標準譯本-csb-traditional | name: 中文標準譯本 (CSB TRADITIONAL)
-id: amosamevor-zh-现代标点和合本-cuvmp-simplified | name: 现代标点和合本 (CUVMP SIMPLIFIED)
-id: amosamevor-zh-現代標點和合本-cuvmp-traditional | name: 現代標點和合本 (CUVMP TRADITIONAL)
-id: amosamevor-da-danish | name: DANISH
-id: amosamevor-el-greek-nt:-tischendorf-8th-ed--transliterated | name: GREEK NT: TISCHENDORF 8TH ED. - TRANSLITERATED
-id: amosamevor-el-greek-orthodox-church-1904 | name: GREEK ORTHODOX CHURCH 1904
-id: amosamevor-el-nestle-greek-new-testament-1904 | name: NESTLE GREEK NEW TESTAMENT 1904
-id: amosamevor-el-nestle-greek-new-testament-1904--transliterated | name: NESTLE GREEK NEW TESTAMENT 1904 - TRANSLITERATED
-id: amosamevor-el-rp-byzantine-majority-text-2005 | name: RP BYZANTINE MAJORITY TEXT 2005
-id: amosamevor-el-scrivener-s-textus-receptus-1894--transliterated | name: SCRIVENER'S TEXTUS RECEPTUS (1894) - TRANSLITERATED
-id: amosamevor-el-scrivener-s-textus-receptus-1894 | name: SCRIVENER'S TEXTUS RECEPTUS 1894
-id: amosamevor-el-stephanus-textus-receptus-1550 | name: STEPHANUS TEXTUS RECEPTUS 1550
-id: amosamevor-el-stephens-textus-receptus-1550--transliterated | name: STEPHENS TEXTUS RECEPTUS (1550) - TRANSLITERATED
-id: amosamevor-el-swete-s-septuagint | name: SWETE'S SEPTUAGINT
-id: amosamevor-el-tischendorf-8th-edition | name: TISCHENDORF 8TH EDITION
-id: amosamevor-el-westcott-and-hort-1881 | name: WESTCOTT AND HORT 1881
-id: amosamevor-el-westcott-and-hort-1881--transliterated | name: WESTCOTT AND HORT 1881 - TRANSLITERATED
-id: amosamevor-eo-esperanto | name: ESPERANTO
-id: amosamevor-eu-basque-navarro-labourdin-:-nt | name: BASQUE (NAVARRO-LABOURDIN): NT
-id: amosamevor-en-american-standard-version | name: AMERICAN STANDARD VERSION
-id: amosamevor-en-amplified-bible | name: AMPLIFIED BIBLE
-id: amosamevor-en-anderson-new-testament | name: ANDERSON NEW TESTAMENT
-id: amosamevor-en-aramaic-bible-in-plain-english | name: ARAMAIC BIBLE IN PLAIN ENGLISH
-id: amosamevor-en-berean-literal-bible | name: BEREAN LITERAL BIBLE
-id: amosamevor-en-berean-standard-bible | name: BEREAN STANDARD BIBLE
-id: amosamevor-en-brenton-septuagint-translation | name: BRENTON SEPTUAGINT TRANSLATION
-id: amosamevor-en-catholic-public-domain-version | name: CATHOLIC PUBLIC DOMAIN VERSION
-id: amosamevor-en-christian-standard-bible | name: CHRISTIAN STANDARD BIBLE
-id: amosamevor-en-contemporary-english-version | name: CONTEMPORARY ENGLISH VERSION
-id: amosamevor-en-douay-rheims-bible | name: DOUAY-RHEIMS BIBLE
-id: amosamevor-en-english-revised-version | name: ENGLISH REVISED VERSION
-id: amosamevor-en-english-standard-version | name: ENGLISH STANDARD VERSION
-id: amosamevor-en-god-s-word-translation | name: GOD'S WORD® TRANSLATION
-id: amosamevor-en-godbey-new-testament | name: GODBEY NEW TESTAMENT
-id: amosamevor-en-good-news-translation | name: GOOD NEWS TRANSLATION
-id: amosamevor-en-haweis-new-testament | name: HAWEIS NEW TESTAMENT
-id: amosamevor-en-holman-christian-standard-bible | name: HOLMAN CHRISTIAN STANDARD BIBLE
-id: amosamevor-en-international-standard-version | name: INTERNATIONAL STANDARD VERSION
-id: amosamevor-en-jps-tanakh-1917 | name: JPS TANAKH 1917
-id: amosamevor-en-king-james-bible | name: KING JAMES BIBLE
-id: amosamevor-en-lamsa-bible | name: LAMSA BIBLE
-id: amosamevor-en-legacy-standard-bible | name: LEGACY STANDARD BIBLE
-id: amosamevor-en-literal-standard-version | name: LITERAL STANDARD VERSION
-id: amosamevor-en-mace-new-testament | name: MACE NEW TESTAMENT
-id: amosamevor-en-majority-standard-bible | name: MAJORITY STANDARD BIBLE
-id: amosamevor-en-nasb-1977 | name: NASB 1977
-id: amosamevor-en-nasb-1995 | name: NASB 1995
-id: amosamevor-en-net-bible | name: NET BIBLE
-id: amosamevor-en-new-american-bible | name: NEW AMERICAN BIBLE
-id: amosamevor-en-new-american-standard-bible | name: NEW AMERICAN STANDARD BIBLE
-id: amosamevor-en-new-heart-english-bible | name: NEW HEART ENGLISH BIBLE
-id: amosamevor-en-new-international-version | name: NEW INTERNATIONAL VERSION
-id: amosamevor-en-new-king-james-version | name: NEW KING JAMES VERSION
-id: amosamevor-en-new-living-translation | name: NEW LIVING TRANSLATION
-id: amosamevor-en-new-revised-standard-version | name: NEW REVISED STANDARD VERSION
-id: amosamevor-en-peshitta-holy-bible-translated | name: PESHITTA HOLY BIBLE TRANSLATED
-id: amosamevor-en-smith-s-literal-translation | name: SMITH'S LITERAL TRANSLATION
-id: amosamevor-en-webster-s-bible-translation | name: WEBSTER'S BIBLE TRANSLATION
-id: amosamevor-en-weymouth-new-testament | name: WEYMOUTH NEW TESTAMENT
-id: amosamevor-en-world-english-bible | name: WORLD ENGLISH BIBLE
-id: amosamevor-en-worrell-new-testament | name: WORRELL NEW TESTAMENT
-id: amosamevor-en-worsley-new-testament | name: WORSLEY NEW TESTAMENT
-id: amosamevor-en-young-s-literal-translation | name: YOUNG'S LITERAL TRANSLATION
-id: amosamevor-fi-finnish:-bible-1776 | name: FINNISH: BIBLE (1776)
-id: amosamevor-fr-french:-darby | name: FRENCH: DARBY
-id: amosamevor-fr-french:-louis-segond-1910 | name: FRENCH: LOUIS SEGOND (1910)
-id: amosamevor-fr-french:-martin-1744 | name: FRENCH: MARTIN (1744)
-id: amosamevor-de-german:-luther-1912 | name: GERMAN: LUTHER (1912)
-id: amosamevor-de-german:-modernized | name: GERMAN: MODERNIZED
-id: amosamevor-de-german:-textbibel-1899 | name: GERMAN: TEXTBIBEL (1899)
-id: amosamevor-hr-croatian-bible | name: CROATIAN BIBLE
-id: amosamevor-hu-hungarian:-karoli | name: HUNGARIAN: KAROLI
-id: amosamevor-hy-armenian-western-:-nt | name: ARMENIAN (WESTERN): NT
-id: amosamevor-he-aleppo-codex | name: ALEPPO CODEX
-id: amosamevor-he-westminster-leningrad-codex | name: WESTMINSTER LENINGRAD CODEX
-id: amosamevor-he-wlc-consonants-only | name: WLC (CONSONANTS ONLY)
-id: amosamevor-id-indonesian--terjemahan-lama-tl | name: INDONESIAN - TERJEMAHAN LAMA (TL)
-id: amosamevor-it-italian:-giovanni-diodati-bible-1649 | name: ITALIAN: GIOVANNI DIODATI BIBLE (1649)
-id: amosamevor-it-italian:-riveduta-bible-1927 | name: ITALIAN: RIVEDUTA BIBLE (1927)
-id: amosamevor-ko-korean | name: KOREAN
-id: amosamevor-la-latin:-vulgata-clementina | name: LATIN: VULGATA CLEMENTINA
-id: amosamevor-lt-lithuanian | name: LITHUANIAN
-id: amosamevor-lv-latvian-new-testament | name: LATVIAN NEW TESTAMENT
-id: amosamevor-mi-maori | name: MAORI
-id: amosamevor-nl-dutch-staten-vertaling | name: DUTCH STATEN VERTALING
-id: amosamevor-no-norwegian:-det-norsk-bibelselskap-1930 | name: NORWEGIAN: DET NORSK BIBELSELSKAP (1930)
-id: amosamevor-pt-bíblia-king-james-atualizada-português | name: BÍBLIA KING JAMES ATUALIZADA PORTUGUÊS
-id: amosamevor-pt-portugese-bible | name: PORTUGESE BIBLE
-id: amosamevor-ro-romanian:-cornilescu | name: ROMANIAN: CORNILESCU
-id: amosamevor-ru-russian-koi8r | name: RUSSIAN KOI8R
-id: amosamevor-ru-russian:-synodal-translation-1876 | name: RUSSIAN: SYNODAL TRANSLATION (1876)
-id: amosamevor-sq-albanian | name: ALBANIAN
-id: amosamevor-sv-swedish-1917 | name: SWEDISH (1917)
-id: amosamevor-sw-swahili-nt | name: SWAHILI NT
-id: amosamevor-es-la-biblia-de-las-américas | name: LA BIBLIA DE LAS AMÉRICAS
-id: amosamevor-es-la-nueva-biblia-de-los-hispanos | name: LA NUEVA BIBLIA DE LOS HISPANOS
-id: amosamevor-es-reina-valera-1909 | name: REINA VALERA 1909
-id: amosamevor-es-reina-valera-gómez | name: REINA VALERA GÓMEZ
-id: amosamevor-es-sagradas-escrituras-1569 | name: SAGRADAS ESCRITURAS 1569
-id: amosamevor-es-tagalog:-ang-dating-biblia-1905 | name: TAGALOG: ANG DATING BIBLIA (1905)
-id: amosamevor-th-thai:-from-kjv | name: THAI: FROM KJV
-id: amosamevor-tr-turkish | name: TURKISH
-id: amosamevor-uk-ukrainian:-nt | name: UKRAINIAN: NT
-id: amosamevor-und-kabyle:-nt | name: KABYLE: NT
-id: amosamevor-und-tawallamat-tamajaq-nt | name: TAWALLAMAT TAMAJAQ NT
-id: amosamevor-vi-vietnamese-1934 | name: VIETNAMESE (1934)
+id: kud_png | name: 'Auhelawa NT
+id: kud_wbt | name: ’Auhelawa: Yaubada Yana Walo Yemidi Vauvauna New Testament
+id: aau_wbt | name: Abau NT
+id: mgj_lis | name: Abureni NT
+id: acr_ibs | name: New Testament in Achi
+id: acr_tnt | name: Achi Rabinal NT (traditional orthography)
+id: acr_wbt | name: Achi Rabinal NT (new orthography)
+id: acu_tbl | name: Achuar-shiwiar Bible
+id: adt_bsa | name: Adnyamathanha Christmas Story
+id: adz_png | name: Adzera Bible
+id: agd_wbt | name: Agarabi NT
+id: agu_nvs | name: Aguacateco Bible
+id: agr_wbt | name: Aguaruna Bible
+id: msm_wps | name: Agusan Manobo NT
+id: agn_wps | name: Agutaynen NT
+id: ahr_twf | name: Ahirani Matthew and Mark
+id: cpc_wbt | name: Ajyíninka Apurucayali NT
+id: twi_aka | name: Akuapem Twi Bible
+id: twi_asa | name: Asante Twi Bible
+id: ake_bss | name: Akawaio NT
+id: bss_wbt | name: Akoose NT
+id: spm_pbt | name: Published Mark & Acts
+id: alw_wtw | name: Alaba-K’abeena NT
+id: amp_wbt | name: Alamblak NT
+id: gah_png | name: Alekano Bible
+id: alq_cbs | name: Algonquin NT
+id: alp_wbt | name: Alune NT
+id: aly_wbt | name: Alyawarr Bible
+id: amm_tbl | name: Ama NT
+id: amn_ana | name: Amanab NT
+id: amn_nai | name: Amanab Naineri NT
+id: amr_wbt | name: New Testament in Amarakaeri (PE:amr:Amarakaeri)
+id: aaz_ubb | name: Amarasi Bible
+id: zpo_tbl | name: Amatlán Zapotec NT
+id: amk_wbt | name: Ambai NT
+id: abc_wbt | name: Ayta Ambala NT Portions
+id: abt_map | name: Ambulas Maprik NT
+id: abt_wos | name: Ambulas Wosera NT
+id: aey_wbt | name: Amele Genesis
+id: amh_amh | name: Amharic NT
+id: amo_d43 | name: Amo NT
+id: GHTG | name: Garth's Hyper-literal Translation (Greek)
+id: grc_byz | name: Byzantine Greek  NT
+id: grc_f35 | name: Greek NT Family 35
+id: grc_gtr | name: Textus Receptus
+id: grc_mtk | name: Greek Majority Text NT
+id: grc_sbl | name: SBL Greek NT
+id: grc_srg | name: Solid Rock Greek New Testament
+id: grc_tcg | name: Text-Critical Greek NT
+id: grc_tis | name: Tischendorf Greek NT
+id: grc_bre | name: Brenton Septuagint
+id: HBOMAS | name: Hebrew Masoretic OT
+id: hbo_wlc | name: Westminster Leningrad Codex Hebrew OT
+id: aby_wbt | name: Aneme Wake NT
+id: agm_png | name: Angaataha NT
+id: agg_png | name: Angor NT
+id: aoi_bib | name: Anindilyakwa Bible
+id: boj_png | name: Anjam NT 2000
+id: boj_wbt | name: Anjam NT 2014 + Psalms
+id: aak_wbt | name: Minaifia NT
+id: amx_wbt | name: Anmatyerr Bible
+id: aui_wbt | name: Anuki Bible Portions
+id: ena_pbt | name: Apali NT
+id: apn_wbt | name: Apinayé NT
+id: app_pbt | name: Apma Jona
+id: apu_wbt | name: Apurinã NT
+id: arl_wbt | name: Arabela NT
+id: arb_vdv | name: Arabic Van Dyck Bible
+id: ARBNAV | name: New Arabic Version (Book of Life)
+id: arp_abs | name: Arapaho Luke
+id: mwc_wbt | name: Are Bible
+id: aai_wbt | name: Minaifia NT
+id: rup_twf | name: Aromanian Bible
+id: apr_wbt | name: Arop-Lokep
+id: aia_wbt | name: Arosi New Testament
+id: msy_png | name: Aruamu NT
+id: msy_pbt | name: Aruamu Bible
+id: cni_wbt | name: Asháninka NT
+id: cjo_wbt | name: Ashéninka Pajonal NT
+id: asm_irv | name: Assamese Indian Revised Version Bible
+id: aii_abt | name: Assyrian Neo-Aramaic NT+Psalms
+id: atd_wbt | name: Ata Manobo NT
+id: mib_wbt | name: Atatláhuca Mixtec
+id: avt_wbt | name: Au NT
+id: awb_tbl | name: Awa NT
+id: kwi_wbt | name: Awa-Cuaiquer NT
+id: awk_bsa | name: Awabakal Luke
+id: awx_wbt | name: Awara Bible portions
+id: auy_tbl | name: Awiyaana NT
+id: vmy_wbt | name: NT in Ayautla Mazateco
+id: bba_sim | name: Bariba Bible
+id: bvd_wbt | name: Baegu New Testament
+id: bsp_pbt | name: Baga Sitemu Bible Portions
+id: bkx_ubb | name: Baikeno Mark
+id: bsw_ltw | name: Baiso NT (Latin)
+id: bsw_etw | name: Baiso: አማቶ ኦኡሱብ (New Testament)
+id: bkq_wbt | name: Bakairí NT
+id: bki_wbt | name: Baki NT
+id: blw_wbt | name: Balangao NT
+id: blz_lai | name: Balantak NT
+id: rmn_atw | name: Balkans Arli Bible
+id: rmn_pbt | name: Balkan Romani Bible portions
+id: ptu_lai | name: Bambam Bible
+id: ben_ocv | name: Open Bengali Contemporary Version Bible
+id: ben_irv | name: Bengali Indian Revised Version Bible: ইনডিযান রিভাইজড ভারসন (IRV) - বেঙগলী
+id: bsj_doo | name: Bangwinji NT
+id: bbb_tbl | name: Barai Bible
+id: bsn_tbl | name: Barasana-Eduria NT
+id: mlp_tbl | name: Bargam NT
+id: bch_png | name: Bariai Bible
+id: bjk_wbt | name: Barok NT
+id: bjz_wbt | name: Baruga NT
+id: byr_wag | name: Yipma Wagamwa NT
+id: byr_png | name: Baruya NT+Genesis
+id: beo_pio | name: Bedamuni Bible
+id: bea_bfb | name: Beaver Mark
+id: bjv_wbt | name: Bedjond NT
+id: bkw_wbt | name: Bekwel NT
+id: bel_jfc | name: Belarusan Bible, A. Boken
+id: bel_njo | name: Belarusian New Testament and Books of Old Testament
+id: bzj_wbt | name: New Testament in Belize Kriol English (BH:bzj:Belize Kriol English)
+id: bef_wbt | name: Benabena NT
+id: bhd_tlf | name: Bhadrawahi Bible
+id: bht_tlf | name: Bhattiyali Bible
+id: bhi_twf | name: Bhilali: भगवानेन छाचला बुल (Bible)
+id: bhu_twf | name: Bhumiya Bible
+id: big_tbl | name: Biangai NT
+id: big_wbt | name: New Testament in Biangai
+id: bhl_png | name: Bimin NT
+id: bhg_wbt | name: Binandere NT
+id: bon_png | name: Bine NT
+id: bkd_wbt | name: Binukid NT
+id: bjr_wbt | name: Binumarien Bible
+id: beu_ubb | name: Pura Bible
+id: mux_tbl | name: Bo-Ung NT
+id: bdv_twf | name: Bodo Parja: BOPO Bible
+id: bqc_sim | name: Boko (Benin) Bible
+id: bus_sim | name: Bokobaru Bible
+id: bnp_wbt | name: Bola Bible
+id: smk_wbt | name: Bolinao NT
+id: boa_tbl | name: Bora NT
+id: gax_twf | name: Guji Oromo Bible
+id: kvn_wbt | name: Border Kuna NT
+id: gai_pbt | name: New Testament in Mborena Kam language
+id: fue_sim | name: Fulfulde Borgu NT
+id: bwo_twf | name: Borna NT Latin Version
+id: ksr_png | name: Borong NT + OT portions
+id: bre_brg | name: Breton Gospels
+id: bzd_wbt | name: Bribri Bible
+id: zbu_tsc | name: Bu NT
+id: jid_nbt | name: Bu NT
+id: box_wyi | name: Buamu NT
+id: buk_lbt | name: Bukawa NT
+id: bgt_wbt | name: Bughotu New Testament
+id: sab_wbt | name: Buglere NT
+id: bgg_twf | name: Bugun Bible
+id: bxh_wbt | name: Buhutu Bible
+id: ape_bwb | name: Bukiyip NT
+id: ape_cce | name: Coastal Arapesh NT
+id: aon_wbt | name: Arapesh NT
+id: bdd_png | name: Bunama NT
+id: bvr_wbt | name: Burarra Scriptures
+id: mya_ojv | name: Burmese Common Language Bible
+id: mya_jvb | name: Judson Burmese Bible
+id: bqp_sim | name: Bisa Bible
+id: tte_owb | name: Bwanabwana OT
+id: tte_tbl | name: Bwanabwana NT
+id: cbv_wbt | name: Cacua NT
+id: qvc_tbl | name: Cajamarca Quechua NT
+id: zad_wbt | name: Cajonos Zapotec NT
+id: clu_wbt | name: Caluyanun NT
+id: kbh_wbt | name: Camsá NT
+id: cbu_wbt | name: Candoshi-Shapra NT
+id: kaq_wbt | name: Capanahua NT
+id: cot_ntw | name: New Testament in Caquinte (PE:cot:Caquinte)
+id: cbc_wbt | name: Carapana NT
+id: hns_wbt | name: Caribbean Hindustani NT
+id: jvn_wbt | name: Caribbean Javanese NT
+id: rmc_the | name: Eastern Slovak Romani Bible
+id: rmc_zrb | name: Carpathian Romani Luke
+id: crx_wbt | name: Carrier NT
+id: cbr_wbt | name: Cashibo-Cacataibo NT
+id: cbs_wbt | name: Kashinawa NT
+id: dgc_wbt | name: Casiguran Dumagat Agta NT
+id: cav_wbt | name: Cavineña NT
+id: ceb_ulb | name: Cebuano Bible
+id: ceb_ocb | name: Cebuano: Biblica® Open Ang Pulong sa Dios (Bible)
+id: agt_wbt | name: Central Cagayan Agta
+id: nch_tbl | name: Huasteca Central Nahuatl Bible
+id: ckb_bib | name: Kurdish Sorani Bible
+id: maz_tbl | name: Central Mazahua NT
+id: tuf_wbt | name: Central Tunebo NT
+id: cme_ntw | name: New Testament in Cerma (UV:cme:Cerma)
+id: cbi_wbt | name: Chachi Bible
+id: cha_pga | name: Chamorro Gospels, Acts, and Psalms
+id: cbk_wbt | name: Chavacano NT
+id: cbt_wbt | name: Chayahuita NT
+id: mih_wbt | name: Chayuco Mixtec NT
+id: hne_twf | name: Chhattisgarhi Bible
+id: zpv_tbl | name: Chichicapan Zapotec NT
+id: cmn_cbs | name: Mandarin Chinese Open Contemporary Bible (Simplified)
+id: cmn_cbt | name: Chinese, Mandarin: Biblica® 聖經,當代譯本開放資源 (Bible)
+id: cmn_feb | name: Chinese, Mandarin: 免费的易读圣经 Free Easy-to-read Bible (Bible)
+id: cmn_cu1 | name: Chinese Union Version (simplified)
+id: cmn_cuv | name: Chinese Union Version (traditional)
+id: cap_sbb | name: Chipaya NT
+id: maq_tbl | name: Chiquihuitlán Mazatec NT
+id: cax_sbb | name: Chiquitano NT
+id: zpc_wbt | name: Choapan Zapotec NT
+id: ctu_wbt | name: Chol Tumbala Bible
+id: ctu_cti | name: Chol de Tila Bible
+id: ctu_976 | name: Chol NT
+id: caa_wbt | name: Chorti Bible
+id: cjv_tbl | name: Chuave NT
+id: cac_wbt | name: Chuj San Mateo Bible
+id: ncu_wbt | name: Chumburung NT
+id: cnq_wbt | name: Chung NT+
+id: chk_bsm | name: Chuukese Bible
+id: cao_wbt | name: Chácobo NT
+id: zca_wyi | name: Coatecas Altas Zapotec
+id: mco_tbl | name: Coatlán Mixe NT
+id: miz_tbl | name: Coatzospan Mixtec NT
+id: con_wbt | name: Cofán Bible
+id: cof_wbt | name: Colorado NT
+id: cco_tbl | name: Comaltepec Chinantec NT
+id: trc_tbl | name: Copala Triqui NT
+id: cop_shc | name: Coptic Sahidic NT
+id: cop_bhc | name: Coptic Boharic NT
+id: cop_cnt | name: Coptic NT
+id: toc_tbl | name: Coyutla Totonac NT
+id: hrv_bib | name: Croatian NT (Biblica)
+id: hrv_iva | name: Croatian Bible
+id: cub_wbt | name: Cubeo NT
+id: cui_wbt | name: Cuiba NT
+id: ces_bkr | name: Czech Kralická Bible 1613
+id: ces_bib | name: Czech Living New Testament
+id: ces_nkb | name: Czech NBK NT
+id: dao_twf | name: Daai Chin NT
+id: mps_tbl | name: Dadibi Bible
+id: dgz_wbt | name: Daga Bible
+id: daa_wyi | name: Dangaléat NT
+id: dan_det | name: Danish Bible 1931
+id: aso_tbl | name: Dano NT
+id: dnv_twf | name: Danu NT
+id: dww_tbl | name: Dawawa NT
+id: dwr_ltw | name: The Holy Bible in the Dawuro language of Ethiopia, Latin script
+id: dwr_tbl | name: Dawro NT (Latin script)
+id: dwr_ent | name: Dawro Bible (Ethoipic script)
+id: ded_wbt | name: Dedua NT+Psalms
+id: row_ubb | name: Rote Dela Bible
+id: anv_wbt | name: New Testament in Denya (CM:anv:Denya)
+id: dso_twf | name: Desiya NT
+id: dhg_duw | name: Dhuwa-Dhaŋu'mi Mark + Selections
+id: dhg_dol | name: Warramiri Ḏolttji Selections
+id: dhn_twf | name: Dhanki: परमेशवरन सतय वचन The New Testament in the Dhanki language of India, Devanagari script
+id: nfa_ubb | name: Dhao Bible
+id: dwu_liv | name: Liyagawumirr Luke
+id: dwu_wbt | name: Dhuwal Selections
+id: dwy_bsa | name: Dhuwaya Mark + Acts 1:8-11
+id: dif_lut | name: Dieri NT
+id: dik_wbt | name: Southwestern Dinka NT
+id: tbz_sim | name: Ditammari Bible
+id: xtd_tbl | name: Diuxi-tilantongo Mixtec NT
+id: djr_bib | name: Djambarrpuyngu NT
+id: djj_wbt | name: Ndjébbana Bible Portions
+id: dji_wbt | name: Djinang Bible Portions
+id: dob_png | name: Dobu NT
+id: dgr_cbs | name: Dogrib Bible
+id: dov_d43 | name: Dombe NT
+id: sce_rsp | name: Donxian NT
+id: kqc_wbt | name: Doromu-Koki Bible
+id: nld_ | name: Dutch Bible 1917
+id: nld_1939 | name: Dutch Bible, Petrus Canisius
+id: nld_gbv | name: Dutch: Gods Boek
+id: nld_nbg | name: Dutch NBG 1951 Bible
+id: ldb_wbt | name: Duya NT
+id: omb_pbt | name: Ambae, East: Waratau Siaga Tatuei mo Vilegi (Old Testament)
+id: kjs_wbt | name: East Kewa NT
+id: qve_tbl | name: Eastern Apurímac Quechua NT
+id: aer_wbt | name: Eastern Arrente Bible
+id: gui_sbu | name: Eastern Bolivian Guaraní NT
+id: ebk_wbt | name: Eastern Bontok NT
+id: otm_wbt | name: Eastern Highland Otomi NT
+id: nhe_tbl | name: Huasteca Oriental Nahuatl Bible 2005
+id: nhe_wbt | name: Huasteca Oriental Nahuatl NT 2009
+id: cek_akb | name: Asang Khongca Bible
+id: djk_wbt | name: Eastern Maroon Creole NT
+id: taj_wbt | name: Eastern Tamang NT
+id: etr_tbl | name: Edolo Bible
+id: crn_wbt | name: El Nayar Presidio De Los Reyes Cora NT
+id: enq_pn2 | name: Enga NT
+id: AAB | name: Accessible Ancients Bible
+id: eng_asv | name: American Standard Version (1901)
+id: eng_abt | name: ASV Byzantine Text
+id: eng_aoi | name: Anindilyakwa English Bible
+id: eng_bar | name: Barkly Bible Portions
+id: BSB | name: Berean Standard Bible
+id: eng_bbe | name: Bible in Basic English
+id: eng_bre | name: Brenton English Septuagint
+id: eng_dby | name: Darby Translation
+id: eng_dra | name: Douay-Rheims 1899
+id: eng_emtv | name: English Majority Text Version
+id: eng_fbv | name: Free Bible Version
+id: GHT | name: Garth's Hyper-literal Translation
+id: eng_gnv | name: Geneva Bible 1599
+id: eng_noy | name: Noyes Bible
+id: eng_glw | name: God's Living Word
+id: eng_lee | name: Leeser Tanakh
+id: eng_jps | name: JPS TaNaKH 1917
+id: eng_cpb | name: KJV Cambridge Paragraph
+id: eng_kjv | name: King James Version
+id: eng_kja | name: King James Version + Apocrypha
+id: eng_lxx | name: LXX2012 U. S. English
+id: eng_lxu | name: British English Septuagint 2012
+id: eng_lsv | name: English LSV
+id: eng_msb | name: Majority Standard BIble
+id: eng_net | name: NET Bible
+id: eng_wbs | name: Webster Bible
+id: eng_nna | name: Nyangumarta English Bible
+id: eng_our | name: One Unity Resource Bible
+id: eng_pev | name: Plain English Version
+id: eng_rv5 | name: Revised Version
+id: eng_oke | name: Targum Onkelos Etheridge
+id: eng_tce | name: Text-Critical English NT
+id: eng_f35 | name: Family 35 NT
+id: eng_ojb | name: The Orthodox Jewish Bible -  Tanakh and Orthodox Jewish Brit Chadasha - The Holy Bible
+id: eng_t4t | name: Translation for Translators
+id: eng_tnt | name: Tyndale NT
+id: eng_ulb | name: Unlocked Literal Bible
+id: eng_boy | name: Updated Brenton English Septuagint
+id: ENGWEBP | name: World English Bible
+id: eng_webc | name: World English Bible (Catholic)
+id: eng_webpb | name: World English Bible British Edition
+id: eng_weu | name: World English Bible British Edition with Deuterocanon
+id: eng_web | name: World English Bible Classic
+id: eng_webu | name: World English Bible Updated
+id: eng_wmb | name: World Messianic Bible
+id: eng_wmu | name: World Messianic Bible British Edition
+id: eng_w88 | name: Wycliffe Bible portions
+id: eng_wyc2017 | name: English: Wycliffe's Bible Modern Spelling (with Deuterocanon)
+id: eng_wyc2018 | name: English: Wycliffe's Bible Modern Spelling (Enhanced) (with Deuterocanon)
+id: eng_ylt | name: Young's Literal Translation
+id: sja_wbt | name: Epena NT
+id: mcq_spp | name: Managalasi NT
+id: ese_wbt | name: Ese Ejja NT
+id: epo_bfb | name: Esperanto Bible
+id: ots_wbt | name: Estado de México Otomi NT
+id: ekk_bib | name: Estonian Contemporary NT
+id: ekk_pkp | name: Estonian Bible: Piibel Kõigile
+id: utr_sco | name: Etulo NT+
+id: nou_tbl | name: Ewage-Notu NT
+id: ewe_bib | name: Éwé Bible
+id: fai_png | name: Faiwol NT
+id: bjp_wbt | name: Fanamaket NT
+id: faa_wbt | name: Fasu NT
+id: far_wbt | name: Fataleka New Testament
+id: tgl_ulb | name: Tagalog Bible
+id: fin_bib | name: Finnish: Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna (New Testament)
+id: ppo_wbt | name: Folopa NT
+id: for_nyb | name: Fore NT
+id: zos_tbl | name: Francisco León Zoque NT
+id: fra_jnd | name: French: Bible J.N. Darby
+id: fra_ost | name: French Ostervald Bible
+id: fra_lsg | name: French Louis Segond 1910 Bible
+id: fra_ncl | name: French néo-Crampon Libre
+id: gbl_bey | name: Gamit Bible
+id: gmv_ggm | name: Gamo NT
+id: gmv_ltw | name: Gamo Bible (Latin)
+id: gmv_wbt | name: Gamo NT
+id: gmv_etw | name: Gamo Bible
+id: lug_bib | name: Luganda Bible
+id: pwg_gtt | name: Gapapaiwa NT
+id: cab_png | name: Suau Bible
+id: wrk_wbt | name: Garrwa Shorter New Testament
+id: gaq_twf | name: Gata Didayi NT
+id: gyl_twf | name: Goyil NT
+id: gyz_sco | name: Geji NT
+id: nlg_wbt | name: Gela Bible
+id: deu_elo | name: German Unrevised Elberfelder Bible
+id: deu_sch | name: German Schlachter Bible 1951
+id: deu_elbbk | name: German ELBBK Bible
+id: deu_l12 | name: German Luther Bible 1912
+id: deu_tkw | name: German Textbibel
+id: ghn_ibm | name: Ghanongga: Kubokota Adapt New Testament (Bible)
+id: bmk_wbt | name: Ghayavi Mark
+id: glk_glk | name: Gilaki John
+id: bbr_wbt | name: Girawa NT
+id: tof_wbt | name: Gizrra Bible
+id: glw_llu | name: Glavda NT Portion
+id: gof_ltw | name: Gofa Bible Latin
+id: gof_wftw | name: Gofa NT
+id: gof_tbl | name: Gofa NT (Ethiopic script)
+id: gof_etw | name: Gofa: ጌሻ ማፃፋ Bible
+id: gvf_wbt | name: Golin NT
+id: gux_ulb | name: Gourmanchéma NT
+id: goj_twf | name: Gowlan NT
+id: gok_twf | name: Gawli NT
+id: guh_wbt | name: Guahibo NT
+id: gub_wbt | name: Guajajára Bible
+id: gum_tbl | name: Guambiano NT
+id: gvc_wbt | name: Guanano NT
+id: gyr_wbt | name: Guarayu NT
+id: guo_wbt | name: Guayabero NT
+id: gdf_tsc | name: Guduf-Gava NT
+id: amu_wbt | name: New Testament in Amuzgo, Guerrero (MX:amu:Amuzgo, Guerrero)
+id: ngu_tbl | name: Guerrero Nahuatl NT
+id: ghs_wbt | name: Guhu-Samane NT
+id: guj_irv | name: Gujarati Indian Revised Version Bible
+id: gnn_bsa | name: Gumatj Bible
+id: gvs_wbt | name: Gumawana Bible
+id: gup_bsa | name: Kunwinjku Bible
+id: gup_kwb | name: Kuninjku Gospel Selections
+id: gup_may | name: Mayali Selections
+id: guf_wbt | name: Gupapuyngu Bible Portions
+id: gue_wbt | name: Gurindji Scripture Portions
+id: gge_wbt | name: Gurrgoni Selections
+id: kky_laa | name: Gugu Yimidhirr Matthew Sample
+id: dah_png | name: Gwahatike NT
+id: gwi_wbt | name: Gwich'in NT
+id: hat_pds | name: Haitian Creole Bible 1985
+id: hat_bsa | name: Haitian Creole Bible 2023
+id: hlb_twf | name: Halbi NT
+id: hla_png | name: Halia NT
+id: amf_sim | name: Banna NT
+id: wos_wbt | name: Hanga Hundi Bible
+id: tmd_wbt | name: Haruai NT
+id: bgc_tlf | name: Haryanvi Bible
+id: mey_pbt | name: Hassaniyya Bible
+id: hau_bib | name: Hausa Contemporary Bible
+id: hau_ulb | name: Hausa NT
+id: hav_tsc | name: Havu NT
+id: haw_868 | name: Hawaiian Bible 1868
+id: xed_wbt | name: Hdi NT
+id: heb_lbm | name: Hebrew Living NT
+id: heb_wlc | name: Hebrew OT (WLC)
+id: heb_scg | name: Salkinson Hebrew NT
+id: heb_mod | name: Modern Hebrew Bible
+id: heg_wbt | name: Helong Bible
+id: chd_wbt | name: Highland Oaxaca Chontal NT
+id: poi_wbt | name: Highland Popoluca NT
+id: azz_tbl | name: Highland Puebla Nahuatl NT
+id: tos_tbl | name: Highland Totonac NT
+id: hil_bib | name: Hiligaynon: Biblica® Libre Ang Pulong Sang Dios (Bible) for the Philippines
+id: hin_cvb | name: Hindi Contemporary Version Bible
+id: HINIRV | name: Hindi Indian Revised Version Bible
+id: hmo_png | name: Hiri Motu Bible
+id: hix_wbt | name: Hixkaryána NT
+id: hoy_twf | name: Holiya Bible
+id: hop_wbt | name: Hopi NT
+id: hot_wbt | name: Malei-Hote NT
+id: hre_bth | name: Hre NT (Baq Thi)
+id: hru_bcs | name: Hruso: Aka (Hrusso) Bible (Portions)
+id: qub_wbt | name: Huallaga Huánuco Quechua NT
+id: qvh_wbt | name: Huamalíes-Dos de Mayo Huánuco Quechua NT
+id: hub_wbt | name: Huambisa NT
+id: hus_wbt | name: Huastec San Luis Potosi NT
+id: hus_tbl | name: Huastec Aquiche NT
+id: mau_wbt | name: Huautla Mazatec NT
+id: qwh_llb | name: Huaylas Ancash Quechua NT
+id: qvw_wbt | name: Huaylla Wanca Quechua NT
+id: tee_tbl | name: Huehuetla Tepehua NT
+id: hch_wbt | name: Huichol NT
+id: hch_wb2 | name: Huichol Bible 2020
+id: hui_png | name: Huli Bible
+id: hun_bib | name: Hungarian Bible
+id: hwo_tsc | name: Hwana Bible
+id: yml_tbl | name: Iamalele NT
+id: ian_wbt | name: Iatmul NT
+id: isl_bib | name: Icelandic: Biblica® Opna Lifandi Orð Nýja testamentið og SálmarnirTM (New Testament+)
+id: idc_sco | name: Ajiya: Ajigha NT Portion (New Testament)
+id: viv_wbt | name: Iduna NT
+id: ibo_bib | name: Igbo Bible
+id: ign_sbb | name: Ignaciano NT
+id: ikk_wbt | name: Ika NT
+id: ikz_wbt | name: Ikizu NT
+id: ikw_wbt | name: Ikwere NT
+id: ilo_ulb | name: Ilocano Bible
+id: imo_tbl | name: Imbo Ungu NT
+id: abx_wbt | name: Inabaknon NT
+id: ind_ags | name: Indonesian Bible for All
+id: ind_obo | name: Indonesian Bible (TSI)
+id: ind_ayt | name: Indonesian AYT Bible
+id: inb_wbt | name: Inga NT
+id: ino_tbl | name: Inoke-Yate NT
+id: ino_wbt | name: New Testament in Inoke-Yate
+id: esk_wbt | name: Northwest Alaska Eskimo NT
+id: ipi_png | name: Ipili Bible
+id: isn_ulb | name: Isanzu NT
+id: mir_tbl | name: Isthmus Mixe NT
+id: ita_dio | name: Italian Diodati Bible
+id: ita_riv | name: Italian Riveduta Bible
+id: atg_wbt | name: Ivbie North-Okpela-Arhe NT
+id: ibd_wbt | name: Iwaidja Selections
+id: kbm_tbl | name: Iwal NT
+id: ixl_wbt | name: Ixil Nebaj NT
+id: nca_wbt | name: Iyo NT
+id: maj_btt | name: Jalapa de Díaz Mazatec NT
+id: mxt_tbl | name: Jamiltepec Mixtec NT
+id: jni_ulb | name: Janji NT
+id: jpn_loc | name: New Japanese NT
+id: jum_pbt | name: Jumjum Bible
+id: mxq_tbl | name: Juquila Mixe NT
+id: juy_twf | name: Juray: ଆଜାଡି ତଙରନ‌ (Bible)
+id: kbc_wbt | name: Kadiwéu NT
+id: cgc_wbt | name: Kagayanen NT
+id: kgp_wbt | name: Kaingang NT
+id: kgk_wbt | name: Kaiwá NT
+id: kqf_wbt | name: Kakabai Bible portions
+id: mwp_wbt | name: Kala Lagaw Bible
+id: kmh_kal | name: Kalam NT
+id: kmh_min | name: Minimib NT
+id: spy_wbt | name: Sabaot NT
+id: bco_wbt | name: Kaluli Bible portions
+id: kbq_wbt | name: Kamano-Kafe Bible
+id: kms_png | name: Kamasau NT
+id: xla_png | name: Kamula Bible
+id: soq_wbt | name: Kanasi NT
+id: kqw_win | name: Kandas NT
+id: gam_wbt | name: Kandawo NT
+id: wat_wbt | name: Kaninuwa Bible
+id: kmu_tbl | name: Kanite NT
+id: kan_okcv | name: Kanada Open Contemporary Version Bible
+id: kan_irv | name: Kannada Indian Revised Version Bible
+id: kan_swf | name: Siddi NT
+id: tbx_wbt | name: Kapin Bible
+id: kpg_kpt | name: Kapingamarangi Bible
+id: cak_sou | name: Kaqchikel Chimaltenango NT
+id: cak_eas | name: Eastern Kaqchikel NT
+id: cak_swy | name: SW Yepocapa and Acatenango Kaqchikel NT
+id: cak_sbg | name: Kaqchikel NT
+id: cak_wes | name: Western Solola Kaqchikel NT
+id: cak_smj | name: Santa Maria de Jesus Kaqchikel NT
+id: cak_sds | name: Kaqchikel Sur de Sacatepequez NT
+id: leu_png | name: Kara NT
+id: reg_ulb | name: Kara NT
+id: kpj_wbt | name: Karajá NT
+id: yuj_tbl | name: Karkar-Yuri NT
+id: khs_wbt | name: Kasua NT
+id: kyz_wbt | name: Kayabí NT
+id: txu_tbl | name: Kayapó NT
+id: khz_png | name: Keapara Kalo NT
+id: bmh_wbt | name: Kein NT
+id: kek_ibs | name: Q'eqchi' Bible
+id: kyq_wbt | name: Kenga NT
+id: ken_wbt | name: Kenyang NT
+id: kyg_tbl | name: Keyagana Bible
+id: kca_ibt | name: Khanty Bible
+id: kfw_twf | name: Kharam NT
+id: gia_bsa | name: Kitja Jonah
+id: kik_bib | name: Kikuyu Bible
+id: kij_png | name: Kilivila: Buki Pilabumaboma Kabutubogwa Deli Kabutuvau Bible
+id: zga_mul | name: Mahanji NT
+id: geb_pbt | name: Kire NT
+id: kje_wbt | name: Kisar NT
+id: kiz_ulb | name: Kisi NT
+id: mkw_wbt | name: Kituba Bible
+id: kpw_png | name: Kobon NT
+id: cdz_bcs | name: Koda Bible
+id: kpf_png | name: Komba NT
+id: xbi_wam | name: Kombio Wampukuamp Bible
+id: xbi_yan | name: Kombio Yanimoi Bible
+id: kxw_wbt | name: Konai NT
+id: kfc_pwf | name: The New Testament in the Konda Porja Language of India. Konda-Dora: ମାପୁରୁଦି ସତ‌ ବାକୟ (Bible)
+id: xon_wbt | name: Konkomba
+id: kpr_tbl | name: Korafe NT+Psalms
+id: kor_old | name: Korean Bible 1910
+id: bpr_wbt | name: Koronadal Blaan NT
+id: kkl_wbt | name: Mek Kosarek Bible
+id: kze_wbt | name: Kosena NT
+id: kos_pub | name: Kosraean Bible
+id: eko_wbt | name: Kote Bible
+id: kyf_wbt | name: Kouya NT
+id: kff_twf | name: Koya NT
+id: rop_wbt | name: Kriol Bible
+id: ksd_png | name: Kauana Bible
+id: kgf_gbt | name: Kube NT+Psalms
+id: kux_wbt | name: Kukatja Bible portions
+id: gvn_wbt | name: Kuku-Yalanji Bible
+id: kue_png | name: Kuman NT
+id: wlg_wbt | name: Kunbarlang Bible Portions
+id: kvg_wbt | name: Kuni-Boazi Bible
+id: kup_tbl | name: Kunimaipa NT
+id: kjn_wbt | name: Kunjen Mark Portions
+id: kto_png | name: Kuot NT
+id: mkn_ubb | name: Kupang Malay Bible
+id: krh_itd | name: Kurama: Akurumi NT Portion (New Testament)
+id: ktm_wbt | name: Kurti Scripture Portions
+id: kdc_pbt | name: Kutu NT
+id: kdc_014 | name: Kutu NT 2014
+id: khj_lis | name: Kuturmi NT
+id: thd_ahh | name: Thayorre Bible Portions
+id: kxv_wft | name: The New Testament in the Kuvi language of India: ପୁଃନି ମେରା (Bible)
+id: kwd_wbt | name: Kwaio NT
+id: tnk_wbt | name: Nafe NT
+id: kwj_wbt | name: Kwanga NT
+id: kwf_wbt | name: Kwara'ae Bible
+id: cwe_pbt | name: Kwere NT
+id: kmo_bil | name: Washkuk NT
+id: kyc_png | name: Kyaka Enga Bible
+id: kql_pbt | name: Kyenele Mark
+id: kmg_png | name: Kâte NT
+id: quc_ttp | name: K’iche’ of Totonicapan NT
+id: quc_tra | name: K'iche' Cantel NT, traditional spelling
+id: quc_new | name: K'iche' Cantel NT, new spelling
+id: lbb_wbt | name: Label NT
+id: lac_tbl | name: Lacandon NT
+id: zpl_tbl | name: Lachixío Zapotec NT
+id: nrz_nar | name: Nara NT
+id: cnl_tbl | name: Lalana Chinantec NT
+id: quf_llb | name: Lambayeque Quechua NT
+id: lag_wbt | name: Rangi NT
+id: lng_wbt | name: Larrakia Christmas Story
+id: lat_clv | name: Clementine Vulgate 1598
+id: cle_tbl | name: Lealao Chinantec NT
+id: lww_wbt | name: Lewo NT
+id: lif_dev | name: Limbu NT (Devangari Script)
+id: lif_wbt | name: Limbu NT (Limbu Script)
+id: kmk_wbt | name: Limos Kalinga NT
+id: lin_bib | name: Lingala Bible
+id: lit_bbi | name: Open Lithuanian Scriptures
+id: lit_tpv | name: Lithuanian Believers' Heritage Translation
+id: lbm_twf | name: Lodhi NT
+id: llg_ubb | name: Rote Lole Bible
+id: uvl_wbt | name: Lote Bible
+id: tac_wbt | name: Western Tarahumara NT
+id: ztp_wbt | name: Loxicha Zapotec NT
+id: lex_wbt | name: Luang Bible
+id: ruf_pbt | name: Luguru NT
+id: dop_sim | name: Lokpa Bible
+id: lga_sco | name: Lungga Bible
+id: luo_bib | name: Dholuo Bible
+id: lyn_twf | name: Luyana NT
+id: ffm_wbt | name: Maasina Fulfulde NT
+id: mca_wbt | name: Maka NT
+id: mcb_wbt | name: Machiguenga NT
+id: myy_wbt | name: New Testament in Macuna
+id: mbc_wbt | name: Macushi NT
+id: mmx_tbl | name: Madak NT+Psalms
+id: sgb_wbt | name: Mag-antsi Ayta NT
+id: xtm_wbt | name: Magdalena Peñasco Mixtec Bible
+id: bfz_tlf | name: Baghlayani Bible
+id: mzz_wbt | name: Maiadomu Mark
+id: mti_tbl | name: Maiwa NT
+id: mcp_wbt | name: Makaa NT
+id: mgh_wbt | name: Makhuwa-Meetto NT
+id: mgh_wft | name: Makhuwa-Meetto: Makua New Testament 2015 New Testament
+id: kde_wbt | name: Makonde Bible
+id: zlm_ksz | name: Contextualized Malay NT
+id: mal_bib | name: Malayalam Contemporary Bible
+id: mal_irv | name: Malayalam Indian Revised Version Bible
+id: mal_fbf | name: Malayalam 1910  Contemporary Orthography
+id: mdy_bse | name: Maale NT
+id: mdy_twf | name: Maale Bible (Ethiopic script)
+id: mam_sbg | name: Mam Todos Santos NT
+id: mam_com | name: Mam Comitancillo NT
+id: myk_wbt | name: Mamara Sénoufo NT and portions of the OT
+id: mqj_wbt | name: Mamasa NT
+id: mva_png | name: Manam NT
+id: mle_wbt | name: Manabu NT
+id: tbf_man | name: Mandara Bible
+id: mmo_wbt | name: Mangga Buang NT
+id: mbh_tbl | name: Mangseng NT
+id: mni_twf | name: Meitei Bible
+id: knf_wbt | name: Mankanya NT and partial OT
+id: msk_wbt | name: Mansaka NT
+id: mlh_png | name: Mape NT
+id: bzh_png | name: Buang NT
+id: arn_sbu | name: Mapudungun NT
+id: mar_cbi | name: Marathi: Biblica®
+id: mar_irv | name: Marathi Indian Revised Version Bible
+id: mfm_sco | name: Marghi South NT
+id: qvm_tbl | name: Margos-Yarowilca-Lauricocha Quechua NT
+id: dad_wbt | name: Marik NT
+id: mpj_bsa | name: Martu Wangka Bible
+id: msb_wbt | name: Masbatenyo NT
+id: klv_wbt | name: Maskelynes NT
+id: mgv_twf | name: Matengo: Amatengu (New Testament)
+id: mbt_wbt | name: Matigsalug Manobo NT
+id: met_wbt | name: Mato Bible
+id: mcf_wbt | name: Matsés NT
+id: hlt_mcs | name: Matupi Chin Standard Bible w/ Strongs
+id: hlt_thb | name: Tuivang Matu Chin Bible
+id: mgw_pbt | name: Matumbi: Injili ya Yesu Mwaiandikilwe na Luka Portions
+id: mph_wbt | name: Mawng Bible Portions
+id: mhl_png | name: Mauwake NT
+id: mbl_wbt | name: Maxakalí NT
+id: mfo_lis | name: Mbe OT
+id: mqb_wbt | name: Mbuko NT
+id: mna_png | name: Mbula Bible
+id: mbu_tsc | name: Mbula-Bwazza NT+
+id: gun_wbt | name: Mbyá Guaraní NT
+id: mek_png | name: Mekeo NT
+id: mfx_ltw | name: Melo NT
+id: mfx_ewf | name: Melo NT Ethiopic
+id: med_png | name: Melpa NT
+id: sim_png | name: Mende NT
+id: mee_tbl | name: Mengen NT
+id: mcr_wbt | name: Menya NT
+id: mxm_wbt | name: Meramera NT
+id: meq_wbt | name: Merey NT
+id: ulk_wbt | name: Meriam Mir Bible
+id: ote_tbl | name: Mezquital Otomi NT
+id: mic_cbs | name: Mi'kmaq NT
+id: zam_ilm | name: Miahuatlán Zapotec NT
+id: mpt_tbl | name: Mian NT
+id: ncl_tbl | name: Michoacán Nahuatl NT
+id: mpp_wbt | name: Migabac Bible
+id: mvn_jlb | name: Minaveha NT
+id: hto_wbt | name: Minica Huitoto NT
+id: mpx_png | name: Misima-Paneati Bible
+id: zaw_mvr | name: Mitla Zapotec NT
+id: zpm_tbl | name: Mixtepec Zapotec NT
+id: soy_sim | name: Sola NT
+id: mkj_mok | name: Mokilese Bible
+id: mkl_sim | name: Monkole NT
+id: mox_fns | name: Molima NT
+id: mop_wbt | name: Mopán Maya NT
+id: mzq_sco | name: Mori Atas NT+
+id: mgc_pbt | name: Morokodo Bible Portions
+id: meu_png | name: Motu Bible
+id: kpx_tbl | name: Mountain Koiali NT
+id: mpa_twf | name: Mpoto NT
+id: aoj_fil | name: Filifita NT
+id: aoj_wbt | name: Mufian NT
+id: bmr_wbt | name: Muinane NT
+id: kqa_pbt | name: Mum NT Portions
+id: unx_twf | name: Munda NT
+id: myu_wbt | name: Mundurukú NT
+id: mwf_2018 | name: Murrinhpatha Bible
+id: huu_wbt | name: Murui Huitoto
+id: emi_wbt | name: Mussau-Emira Bible
+id: tuc_oov | name: Saveeng Oov Bible
+id: tuc_tua | name: Saveeng Tuam Bible
+id: muy_wbt | name: Muyang NT
+id: myw_png | name: Muyuw NT
+id: sur_itd | name: Mwaghavul NT
+id: wmw_wbt | name: Mwani NT
+id: mwe_pbt | name: Mwera Bible
+id: nck_wbt | name: Nakara Selections
+id: nas_png | name: Naasioi NT
+id: naf_tbl | name: Nabak NT
+id: mbj_wbt | name: Nadëb NT
+id: nag_ano | name: Nagamese NT
+id: nak_tbl | name: Nakanai NT
+id: nss_wbt | name: Nali Bible
+id: nal_wbt | name: Nalik NT
+id: nvm_wbt | name: Namiai NT
+id: ntu_wbt | name: Natqgu NT+Ruth and Psalms
+id: ncr_wbt | name: Ncane NT
+id: ndj_twf | name: Ndamba New Testament
+id: dne_twf | name: Ndendeule NT
+id: ndg_ulb | name: Ndengereko NT
+id: njd_twf | name: Ndonde Hamba NT
+id: nww_twf | name: Ndwewe NT
+id: nsn_wbt | name: Nehan NT
+id: nif_wbt | name: Nek NT
+id: anh_pbt | name: Mark in Nend
+id: npi_ncb | name: Nepali Contemporary Bible
+id: npi_ulb | name: Nepali Bible
+id: ntj_bsa | name: Ngaanyatjarra Shorter Bible
+id: gng_wyi | name: Ngangam NT
+id: nay_afa | name: Ngarrindjeri Scriptures
+id: nbq_wbt | name: Nggem NT
+id: nnq_twf | name: Ngindo New Testament
+id: xnj_twf | name: Ngoni NT
+id: ngp_twf | name: Nguu New Testament
+id: gym_wbt | name: Ngäbere NT
+id: nii_tbl | name: Nii NT
+id: nmw_swb | name: Saisai Matthew + Ephesians
+id: nin_wbt | name: Ninzo NT
+id: nkn_twf | name: Nkangala NT
+id: nko_ntw | name: New Testament in Nkonya (GH:nko:Nkonya)
+id: gaw_wbt | name: Nobnob NT
+id: not_wbt | name: Nomatsiguenga NT
+id: nhu_wbt | name: Noone NT
+id: cya_wbt | name: Nopala Chatino NT
+id: qul_sbb | name: North Bolivian Quechua NT
+id: qvn_llb | name: North Junín Quechua NT
+id: nde_bib | name: Ndebele Bible
+id: tbg_nor | name: North Tairora Arau Bible
+id: tbg_wbt | name: North Tairora
+id: tnn_wbt | name: North Tanna NT
+id: kiw_wbt | name: Kope Luke
+id: qxn_wbt | name: Northern Conchucos Ancash Quechua NT
+id: emp_wyi | name: Northern Emberá NT
+id: xnn_wbt | name: New Testament in Kankanay, Northern
+id: nhy_tbl | name: Northern Oaxaca Nahuatl NT
+id: pao_nab | name: Northern Paiute NT
+id: qvz_wbt | name: Northern Pastaza Quichua NT
+id: ncj_tbl | name: Northern Puebla Nahuatl NT
+id: ntp_tbl | name: Northern Tepehuan NT
+id: nob_lbb | name: Norwegian Living NT
+id: ncf_wbt | name: Notsi NT
+id: klt_wbt | name: Nukna Bible
+id: nuq_wbt | name: Nukumanu NT
+id: nop_ntt | name: Numanggang Bible
+id: nuy_bsa | name: Wubuy Shorter  Bible
+id: nna_wbt | name: Nyangumarta Bible
+id: nya_bib | name: Chichewa Bible
+id: lid_wbt | name: Nyndrou NT + OT portions
+id: nys_bsa | name: Nyunga Bible
+id: obo_wbt | name: Obo Manobo NT
+id: mie_tbl | name: Ocotepec Mixtec
+id: zac_sim | name: Ocotlán Zapotec
+id: ory_irv | name: Oriya Indian Revised Version Bible
+id: kkc_wbt | name: Odoodee partial NT
+id: eri_wbt | name: Ogea NT
+id: opm_tbl | name: Oksapmin NT
+id: ong_tbl | name: Olo NT
+id: ons_png | name: Ono NT
+id: okv_hwb | name: Orokaiva Ehija NT
+id: okv_tbl | name: Orokaiva Etija NT
+id: gaz_bib | name: New Oromo Contemporary Version
+id: gaz_ebi | name: West Central Oromo Bible
+id: oyd_ltw | name: Oyda NT Latin
+id: oyd_etw | name: Oyde NT Ethiopic
+id: zao_tbl | name: Ozolotepec Zapotec NT
+id: chz_wbt | name: Ozumacín Chinantec NT
+id: pma_wbt | name: Paama Bible
+id: pdo_sco | name: Padoe NT+
+id: pri_wbt | name: Paicî NT
+id: cpa_tbl | name: Palantla Chinantec NT
+id: plu_wbt | name: Palikúr NT
+id: bpx_wft | name: Bareli, Palya: भगवान ना खरला बोल (Bible)
+id: att_wbt | name: Pamplona Atta NT
+id: qxh_wbt | name: Panao Huánuco Quechua NT
+id: top_wbt | name: Papantla Totonac NT
+id: prf_wbt | name: New Testament in Paranan (RP:prf:Paranan)
+id: pab_tbl | name: Parecís NT
+id: ptp_tbl | name: Patep NT
+id: gfk_tbl | name: Patpatar NT and Psalms
+id: gfk_hwb | name: Hinsaal NT
+id: gfk_swb | name: Sokarek NT
+id: pad_wbt | name: Paumarí NT
+id: ata_png | name: Ata Bible
+id: peg_twf | name: Pengo NT
+id: pes_opcb | name: Open Persian Contemporary Bible
+id: pes_pbs | name: Old Persion Version Bible
+id: mil_tbl | name: Peñoles Mixtec NT
+id: pio_wbt | name: Piapoco NT
+id: cpu_wbt | name: Pichis Ashéninka NT
+id: mio_wbt | name: Pinotepa Nacional Mixtec NT
+id: piu_bsa | name: Luritja Bible
+id: pir_wbt | name: Piratapuyo NT
+id: pjt_bsa | name: Pitjantjatjara Shorter Bible
+id: poy_pbt | name: The New Testament in Pogoro
+id: pon_pja | name: Pohnpeian NT & Psalms, old alphabet
+id: pon_psa | name: Pohnpeian NT & Psalms, new alphabet
+id: pon_sspon | name: Pohnpeian Bible 2006
+id: pon_ssp | name: Pohnpeian Bible with Apocrypha 2006
+id: pol_bib | name: Polish OPLNT
+id: pol_ubg | name: Polish Updated Gdansk Bible
+id: jac_wbt | name: Eastern Jakalteko NT
+id: poh_bsg | name: Poqomchi' Occidental NT
+id: por_tft | name: Portuguese Translation for Translators
+id: por_blt | name: Portuguese Free Bible for All
+id: por_onbv | name: Portuguese ONBV
+id: por_blj | name: Portuguese Bíblia Livre
+id: por_bsl | name: World Portuguese Bible
+id: pwr_twf | name: Powari NT
+id: fuf_pbt | name: Pular Fuuta-Jallon New Testament
+id: pan_irv | name: Punjabi Indian Revised Version Bible
+id: puu_sco | name: Punu NT+
+id: pub_twf | name: First Purum Bible Translation
+id: byx_png | name: Qaqet Bible
+id: otq_tbl | name: Querétaro Otomi NT
+id: ztq_tbl | name: Quioquitani-Quierí Zapotec NT
+id: chq_wbt | name: Quiotepec Chinantec NT
+id: rki_twf | name: Rakhine Bible
+id: rai_tbl | name: Ramoaaina NT
+id: thr_twf | name: Rana Tharu NT
+id: rwo_raw | name: Rawa NT
+id: rwo_kar | name: Rawa Karo NT
+id: rei_twf | name: Reli Bible
+id: rmb_wbt | name: Rembarrnga Christmas Story
+id: rif_lti | name: Tarifit Bible Latin Script
+id: rif_ati | name: Tarifit Bible (Arabic Script)
+id: rif_tti | name: Tarifit Bible Tifinagh Script
+id: rkb_wbt | name: Rikbaktsa NT
+id: zar_tbl | name: Rincón Zapotec NT
+id: rgu_ubb | name: Rote Rikou Bible
+id: rhg_ctw | name: Rohingya: Kitabul Mukaddos or Injil Córif (Bible)
+id: rhg_sco | name: Rohingya: Rohingya Bible Translation Project (Bible)
+id: ron_btf | name: Romanian BTF Bible
+id: ron_lsb | name: Romanian Free Holy Bible
+id: ron_lud | name: Ludari Luke
+id: ron_bayash | name: Bayash Bible
+id: ron_924 | name: Romanian Bible (Cyrillic)
+id: rmy_che | name: Chergash NT
+id: rmy_gur | name: Gurbet NT
+id: rmy_arl | name: Arli Luke
+id: rmy_ser | name: Servi Romani Bible portions
+id: rmy_vla | name: Eastern Vlakh Romani
+id: rmy_lov | name: Lovari Vlax Romani Bible
+id: roo_tbl | name: Rotokas NT
+id: rug_wbt | name: Roviana Bible
+id: rus_syn | name: Russian Synodal Bible
+id: apb_wbt | name: Sa'a New Testament
+id: sav_wbt | name: Saafi-Saafi Bible
+id: hvn_ubb | name: Hawu Mark
+id: apz_png | name: Ampeeli-Wojokeso NT+Genesis
+id: sbk_ulb | name: Safwa NT
+id: acf_wbt | name: Saint Lucian Creole French NT
+id: sch_twf | name: Sakachep NT
+id: sbe_wbt | name: Saliba NT
+id: sll_tbl | name: Salt-Yui NT
+id: snx_wbt | name: Sam Mark
+id: ssx_png | name: Sembeleke Bible
+id: cuk_wb9 | name: San Blas Kuna NT 2009
+id: cuk_nvs | name: San Blas Kuna Bible
+id: maa_sjv | name: San Jerónimo Tecóatl Mazatec NT
+id: poe_tbl | name: San Juan Atzingo Popoloca NT
+id: mjc_wbt | name: San Juan Colorado Mixtec NT
+id: pls_wbt | name: San Marcos Tlalcoyalco Popoloca NT
+id: qvs_tbl | name: San Martín Quechua NT
+id: huv_tbl | name: San Mateo Del Mar Huave NT
+id: mig_wbt | name: San Miguel el Grande Mixtec NT
+id: azg_tbl | name: San Pedro Amuzgos NT
+id: xsn_liz | name: Sanga Bible
+id: sny_tbl | name: Saniyo-Hiyewe NT
+id: msc_pbt | name: Sankaran Maninka Bible Portions
+id: san_ori | name: Sanskrit NT in Oriya Script
+id: san_pun | name: Sanskrit NT in Punjabi Script
+id: san_asm | name: Sanskrit New Testament in Assamese Script
+id: san_ben | name: Sanskrit NT in Bengali Script
+id: san_bur | name: Sanskrit Language NT in Burmese Script
+id: san_col | name: New Testament in Sanskrit Language; printed in Cologne Script
+id: san_dev | name: Sanskrit NT in Devanagari Script
+id: san_guj | name: Sanskrit NT in Gujarati Script
+id: san_hks | name: Sanskrit NT in Harvard-Kyoto Script
+id: san_ias | name: New Testament in Sanskrit Language; printed in IAST Script
+id: san_iso | name: Sanskrit NT in ISO Script
+id: san_itr | name: Sanskrit NT in ITRANS Script
+id: san_kan | name: Sanskrit NT in Kannada Script
+id: san_khm | name: Sanskrit NT in Khmer Script
+id: san_mal | name: Sanskrit NT in Malayalam Script
+id: san_sin | name: Sanskrit NT in Sinhala Script
+id: san_tam | name: Sanskrit NT in Tamil Script
+id: san_tel | name: Sanskrit NT in Telugu Script
+id: san_tha | name: Sanskrit NT in Thai Script
+id: san_tib | name: Sanskrit NT in Tibetan Script
+id: san_urd | name: Sanskrit NT in Urdu Script
+id: san_vel | name: Sanskrit NT in Velthuis Script
+id: zpi_wyi | name: Santa María Quiegolani Zapotec NT
+id: zas_wyi | name: Santo Domingo Albarradas Zapotec NT
+id: sps_tbl | name: Saposa NT
+id: srm_wbt | name: Saramaccan NT
+id: bps_wbt | name: Sarangani Blaan NT
+id: mbs_wbt | name: Sarangani Manobo NT
+id: asj_wbt | name: Sari NT+
+id: stw_wbt | name: Satawalese: Pwapwior we e Santus (New Testament)
+id: mav_wbt | name: Sateré-Mawé NT
+id: gul_wbt | name: Sea Island Creole English NT
+id: sey_wbt | name: Secoya NT
+id: ssg_wbt | name: Seimat NT
+id: spl_png | name: Selepet NT
+id: seh_wbt | name: Sena NT
+id: iws_tbl | name: Sepik Iwam NT
+id: srp_onstl | name: Serbian ONST Latin
+id: srp_onspc | name: Serbian ONSP Cyrillic
+id: srp_865 | name: Serbian Bible
+id: mcd_wbt | name: Sharanahua NT
+id: shj_pbt | name: Caning Bible Translation
+id: shr_buk | name: Mashi Bible
+id: shp_tbl | name: Shipibo-Conibo Bible
+id: sle_wft | name: Sholaga NT
+id: sna_bib | name: Shona Bible
+id: jiv_aie | name: New Testament in Shuar
+id: pll_twf | name: Shwe Palaung NT
+id: snp_lam | name: Siane Lambau NT
+id: snp_kom | name: Siane Komongu NT
+id: zaa_tbl | name: Sierra de Juárez Zapotec NT
+id: bla_cms | name: Blackfoot Matthew
+id: mks_tbl | name: Silacayoapan Mixtec NT
+id: snc_png | name: Sinaugoro NT
+id: xsi_wbt | name: Sio NT + Psalms
+id: snn_wbt | name: Siona NT
+id: sri_wbt | name: Siriano NT
+id: srq_wbt | name: Sirionó NT
+id: ssd_wbt | name: Siroi Bible
+id: csy_skb | name: Siyin Chin NT
+id: slk_bib | name: Slovak NT
+id: cso_tbl | name: Sochiapam Chinantec NT
+id: sby_twf | name: Soli NT
+id: som_sim | name: Somali Bible
+id: bmu_png | name: Somba-Siawari Bible
+id: urw_pbt | name: Sop Jonah and Luke
+id: azb_bsa | name: Azerbaijani Bible
+id: quh_sbb | name: South Bolivian Quechua NT
+id: omw_aat | name: South Tairora Aatasara John & Mark
+id: omw_sta | name: South Tairora NT
+id: omw_veq | name: South Tairora Veqaura NT
+id: cpy_wbt | name: South Ucayali Ashéninka Bible
+id: tvk_wbt | name: Southeast Ambrym Bible portions
+id: nit_wtf | name: Kolami, Southeastern: కొతత కరార (Bible)
+id: npl_wyi | name: Southeastern Puebla Nahuatl NT
+id: stp_tbl | name: Southeastern Tepehuan NT
+id: caf_wbt | name: Southern Carrier NT
+id: qxo_wbt | name: Southern Conchucos Ancash Quechua NT
+id: nab_wbt | name: Southern Nambikuára NT
+id: qup_wbt | name: Southern Pastaza Quechua NT
+id: mit_ntw | name: New Testament in Mixtec, Southern Puebla (MX:mit:Mixtec, Southern Puebla)
+id: zsr_wbt | name: Southern Rincon Zapotec NT
+id: nwi_wbt | name: Southwest Tanna NT
+id: spa_onbv | name: Spanish ONBV
+id: spa_bes | name: La Biblia en Español Sencillo
+id: spa_pdt | name: Spanish Bible (God's Word for You)
+id: spa_rvg | name: RVG Spanish Bible
+id: spa_v2p | name: Spanish Valera Purificada
+id: spa_blm | name: Spanish Free Bible for the World
+id: spa_r09 | name: Reina Valera 1909
+id: spa_vbl | name: Spanish Free Bible Version
+id: srn_bss | name: Sranan NT
+id: swp_png | name: Suau Bible
+id: sxb_wbt | name: Suba NT
+id: sbs_doo | name: Kuhane NT
+id: pga_pbt | name: Sudanese Creole Arabic Bible
+id: tgo_wbt | name: Sudest Bible Portions
+id: sue_wbt | name: Suena NT
+id: sua_tbl | name: Sulka NT
+id: six_pbt | name: Somau Karia NT
+id: suz_wbt | name: Sunwar Bible
+id: spp_wbt | name: Supyire Sénoufo NT
+id: sgz_wbt | name: Sursurunga NT
+id: sus_apb | name: Susu Bible (Arabic script)
+id: sus_pbt | name: Susu Bible
+id: swh_swa | name: Swahili Bible
+id: swh_ulb | name: Swahili Unlocked Literal Bible
+id: swh_bib | name: Kiswahili Contemporary Version
+id: swh_onmm | name: Swahili ONMM
+id: swe_fol | name: Swedish Folkbibleln
+id: swe_svk | name: Swedish NT+
+id: tap_twf | name: Kitaabua NT
+id: zat_wbt | name: Tabaa Zapotec NT & Psalms
+id: chf_tbl | name: Tabasco Chontal NT
+id: knv_ara | name: Tabo Aramia NT
+id: knv_png | name: Tabo Fly River NT
+id: tna_wbt | name: Tacana NT
+id: bgs_wbt | name: Tagabawa Bible
+id: klg_wbt | name: Tagakaulo NT
+id: tgj_twf | name: Tagin first Bible translation based on TEV (Good News)
+id: taw_pbt | name: Tai NT
+id: tgk_ibt | name: Tajik Bible
+id: tbc_png | name: Takia NT
+id: nho_tct | name: Takuu NT
+id: tke_wbt | name: Takwane NT
+id: tam_tcv | name: Biblica® திறநதநிலை தமிழ சமகால பதிபபு
+id: tam_irv | name: Tamil Indian Revised Version Bible
+id: tdx_sle | name: Tandroy Bible
+id: tgp_wbt | name: Tangoa NT
+id: tnc_wbt | name: Tanimuca-Retuarã NT portions
+id: yer_lis | name: The Holy Bible in the Tarok language of Nigeria
+id: cta_wbt | name: Tataltepec Chatino NT
+id: tav_wbt | name: New Testament in Tatuyo
+id: tpa_wbt | name: Taupota Mark
+id: tvn_twf | name: Tavoyan Bible
+id: tbo_wbt | name: Tawala NT
+id: tbl_wbt | name: Tboli NT
+id: tyx_wbt | name: Teke-Tyee NT
+id: ttc_wbt | name: Tektiteko NT
+id: tlf_tbl | name: Telefol NT
+id: tel_otsa | name: Telugu OTSA
+id: tel_irv | name: Telugu Indian Revised Version Bible
+id: otn_wbt | name: Tenango Otomi NT
+id: pah_tbl | name: Tenharim NT
+id: cnt_tbl | name: Tepetotutla Chinantec NT
+id: cux_wbt | name: Tepeuxila Cuicatec NT
+id: ter_tbl | name: Terêna NT
+id: tfr_wbt | name: Teribe Bible
+id: nhg_wbt | name: Tetelcingo Nahuatl NT
+id: tet_ubb | name: Tetun Bible
+id: tdt_beh | name: Tetun Dili NT
+id: cut_wbt | name: Teutila NT
+id: tew_wbt | name: Tewa NT
+id: zpz_tbl | name: Texmelucan Zapotec Bible
+id: mxb_mvr | name: Tezoatlán Mixtec NT
+id: tha_kjv | name: Thai KJV Bible
+id: cth_bcf | name: Thai Phum Bible
+id: lth_wbt | name: Thur NT+
+id: bod_ntb | name: New Tibetan Bible
+id: tcn_twf | name: Tichurong: तिचुरोङ कयेला सारबा करारयि किताबतेबा (Bible with Deuterocanon)
+id: tca_tbl | name: Ticuna NT
+id: tif_wbt | name: Tifal NT
+id: txq_ubb | name: Rote Tii Bible
+id: tim_tbl | name: Timbe NT
+id: tpz_wbt | name: Tinputz Vasui NT
+id: tiy_wbt | name: Tiruray NT
+id: tiw_wbt | name: Tiwi Gospels
+id: tiw_mwb | name: Tiwi Selections
+id: tpt_wbt | name: Tlachichilco Tepehua NT
+id: mxp_wbt | name: Tlahuitoltepec Mixe NT
+id: ood_wbt | name: Tohono O'odham NT
+id: toj_wbt | name: Tojolabal NT
+id: tpi_png | name: Tok Pisin Bible with Deuterocanon
+id: tpi_pngon | name: Tok Pisin Bible
+id: jic_wbt | name: Tol NT
+id: tod_pbt | name: Toma Bible Portions
+id: ton_png | name: Revised West Version
+id: tcs_wbt | name: Yumplatok Bible
+id: mto_wbt | name: Totontepec Mixe NT
+id: tkr_ibt | name: Tsakhur Bible
+id: kdl_wbt | name: Tsikimba NT
+id: kdl_ldt | name: Tsikimba OT
+id: tsw_wbt | name: Tsishingini NT
+id: tsw_sco | name: Tsishingini OT
+id: tsn_bib | name: Open Tswana Living NT
+id: tuo_wbt | name: Tucano NT
+id: iou_tbl | name: Tuma-Irumu Bible
+id: lcm_png | name: Tungag Bible
+id: tur_obt | name: Open Basic Turkish New Testament
+id: tur_ytc | name: Turkish WEB
+id: tvt_wft | name: Tutsa Naga NT
+id: tue_wbt | name: Tuyuca NT
+id: tzj_eas | name: Eastern Tz'utujil NT
+id: tzj_wes | name: Western Tz'utujil NT
+id: tzo_tze | name: Tzotzil de Chenalhó NT
+id: tzo_san | name: Tzotzil San Andres NT
+id: tzo_hui | name: Tzotzil Huixtan NT
+id: tzo_zin | name: Tzotzil Zinacantan NT
+id: tzo_tzc | name: Tzotzil de Chamula NT
+id: ksj_wbt | name: Uare NT
+id: ubr_tbl | name: Ubir Bible
+id: cpb_wbt | name: Ucayali-yurúa Ashéninka NT
+id: udu_sim | name: Uduk Bible
+id: ukr_npu | name: New Ukranian Translation NT+Psalms
+id: ukr_1996 | name: Ukrainian Bible, BJU 1996
+id: ukr_pan | name: Ukrainian Bible by P. Kulish
+id: ukr_ufb | name: Ukrainian Freedom Bible
+id: uli_bsm | name: Ulithian NT
+id: gdn_png | name: Umanakaina NT
+id: ubu_and | name: Umbu-Ungu Andelale NT
+id: ubu_kal | name: Umbu-Ungu Kala NT
+id: ubu_nop | name: Umbu-Ungu No Penge NT
+id: tku_wbt | name: Upper Necaxa Totonac
+id: uro_wbt | name: Ura NT
+id: ura_tbl | name: Urarina NT
+id: urt_wbt | name: Urat New Testament
+id: urd_oucv | name: Urdu: Biblica® آزادانہ اردو ہم عصر ترجمہ (Bible)
+id: urd_gvr | name: The Holy Bible in Urdu, Urdu Geo Version, Roman Script
+id: urd_gvu | name: Urdu Geo Bible (Urdu Script)
+id: urd_irv | name: Urdu IRV Bible
+id: urd_gvh | name: Urdu Geo Bible, Hindi Script
+id: uvh_wbt | name: Urii NT
+id: uri_wbt | name: Urim: Wurkapm a Maur Wailen Portions
+id: upv_wbt | name: Uripiv New Testament
+id: urb_wbt | name: Kaapor NT
+id: wnu_png | name: Usan NT
+id: usa_wbt | name: Usarufa Bible
+id: cuc_tbl | name: Usila Chinantec NT
+id: usp_wbt | name: Uspanteko NT
+id: uig_lat | name: Uyghur Bible (modern latin script)
+id: uig_pin | name: Uyghur Bible (former latin script)
+id: uig_cyr | name: Uyghur Bible (cyrillic script)
+id: uig_ara | name: Uyghur Bible (arabic script)
+id: vaa_wft | name: Vaagri Booli NT
+id: vgr_wft | name: Vaghri NT
+id: vid_pbt | name: Vidunda NT+
+id: vie_vcb | name: Vietnamese Contemporary Bible
+id: vie_1934 | name: Vietnamese Bible 1923
+id: wiv_wbt | name: Vitu NT
+id: wbi_ulb | name: Vwanji NT
+id: wbq_bcs | name: Waddar Bible
+id: waj_wbt | name: Waffa NT
+id: fad_wbt | name: Wagi Luke
+id: rro_png | name: Waima NT
+id: bao_ntw | name: Waimaha NT
+id: wja_sco | name: Waja Bible
+id: lgl_wbt | name: Wala New Testament
+id: wmt_wbt | name: Walmajarri Bible
+id: wnc_png | name: Wantoat NT
+id: auc_wbt | name: Waorani NT
+id: wap_wbt | name: Wapishana NT
+id: wrs_png | name: Waris Bible
+id: wbp_wbt | name: Warlpiri Bible
+id: hrw_wbt | name: Feni NT
+id: wsk_png | name: Waskia Bible
+id: wed_top | name: Wedau Topura Mark
+id: wed_wbt | name: Wedau Mark
+id: wer_tbl | name: Weri NT
+id: kew_png | name: West Kewa Bible
+id: apw_wbt | name: Western Apache NT
+id: are_bsa | name: Western Arrarnta NT
+id: gnw_wbt | name: Western Bolivian Guaraní NT
+id: mbb_wbt | name: Western Bukidnon Manobo OT
+id: ctp_wbt | name: Western Highland Chatino NT
+id: nhw_tbl | name: Huasteca Occidental Nahuatl Bible
+id: knj_wbt | name: Akateko NT
+id: fuh_sim | name: Fulfulde Burkina NT
+id: zab_tbl | name: San Juan Guelavía Zapotec
+id: tnp_wbt | name: Whitesands NT
+id: wim_wbt | name: Wik-Mungkan NT
+id: gdr_png | name: Wipi NT
+id: wiu_tbl | name: Witu NT
+id: wal_sim | name: Wolaytta Bible
+id: wlo_wbt | name: Wolio: Kitabi Momangkilona Wolio (New Testament+)
+id: wol_mbs | name: Wolof Bible (MBS)
+id: wol_inj | name: Wolof NT 2010
+id: wro_bfb | name: Worrorra Mark and Luke
+id: noa_wbt | name: Woun Meu NT
+id: noa_wbe | name: Woun Meu NT
+id: wuv_wbt | name: Wuvalu-Aua NT
+id: xav_tbl | name: Xavánte NT
+id: too_wbt | name: Xicotepec De Juárez Totonac NT
+id: jae_png | name: Yabem Bible
+id: yad_tbl | name: Yagua NT
+id: iyx_wbt | name: Ivatan Bible
+id: yaf_tsc | name: Yaka NT
+id: yka_wbt | name: Yakan Bible
+id: nce_wbt | name: Portions of the Holy Bible in the Yalë language of Papua New Guinea
+id: yal_pbt | name: Yalunka Bible
+id: zpu_tbl | name: Yalálag Zapotec NT
+id: ymp_sil | name: Yamap NT+
+id: yaa_tbl | name: Yaminahua NT
+id: jay_wbt | name: Yan-nhangu Selections
+id: ame_tbl | name: Yanesha' NT
+id: yns_tsc | name: Yansi NT
+id: jao_wbt | name: Yanyuwa Bible portions
+id: yao_twf | name: Yao NT
+id: yre_wbt | name: Yaouré NT
+id: yap_bsm | name: Yapese Bible
+id: yaq_tbl | name: Yaqui NT
+id: yrb_tbl | name: Yareba NT
+id: zty_tbl | name: Yatee Zapotec NT & Psalms
+id: zav_tbl | name: Yatzachi Zapotec NT
+id: yuw_png | name: Yau NT
+id: yva_tbl | name: Yawa NT+
+id: yby_wbt | name: Yaweyuha NT
+id: yle_tbl | name: Rossel NT
+id: jnj_ltw | name: Yemsa NT Latin
+id: jnj_etw | name: Yemsa NT Ethiopic
+id: yss_yaw | name: Yessan-Mayo Yawu NT
+id: yss_yam | name: Yessan-Mayo Yamano NT
+id: ydd_afi | name: Eastern Yiddish NT
+id: yij_wbt | name: Yindjibarndi Luke
+id: pib_wbt | name: Yine NT
+id: yom_bib | name: Yombe: Biblica® Open Nkanda wu Moyo, Nguizani Yimona ayi Minkunga 2002 (Bible)
+id: yon_png | name: Yongkom NT + partial OT
+id: yut_wbt | name: Yopno NT & Psalms
+id: yor_bib | name: Yoruba Bible
+id: mpm_tbl | name: Yosondúa Mixtec NT
+id: ycn_wbt | name: Yucuna NT
+id: nhi_wbt | name: Zacatlán-Ahuacatlán-Tepetzintla Nahuatl NT
+id: atb_wbt | name: Zaiwa NT
+id: zak_wbt | name: Zanaki NT
+id: zai_tbl | name: Isthmus Zapotec NT
+id: zaj_ppb | name: Zaramo: Bibilia ya Kizalamo (Bible)
+id: zaj_pbt | name: Zaramo Bible
+id: zia_tbl | name: Zia NT
+id: ziw_twf | name: Zigua New Testament
+id: zin_wbt | name: Zinza NT+
+id: zpq_tbl | name: Zoogocho Zapotec NT
+id: zlu_tsc | name: Polci NT
+id: zyp_wbt | name: Zyphe Chin NT
+id: lbk_wbt | name: Central Bontok NT
+id: gel_wbt | name: ut-Ma’in: ut-Mai'n Scripture portions (Bible)
+id: aom_tbl | name: Omie NT

@@ -169,7 +169,7 @@ impl GetEnglishName for Dataset {
 }
 impl GetFromAPI for HelloaoCompleteTranslation {
     fn make_cache_key(translation_id: &str) -> String {
-        format!("complete_{}", translation_id)
+        format!("helloao_{}_translation", translation_id)
     }
     fn make_url(translation_id: &str) -> String {
         format!(
