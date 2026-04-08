@@ -1,20 +1,4 @@
-use crate::{
-    cli::commands::{ImportArgs, ListArgs},
-    core::{
-        master_models::MasterCompleteTranslation,
-        models::NormalizedItem,
-        provider::{BibleSource, BoxFuture},
-        traits::{ApiResponse, GetFromAPI},
-    },
-    sources::helloao::{
-        api::{
-            BibleApiResponseAvailableCommentaries, BibleApiResponseAvailableDatasets,
-            BibleApiResponseAvailableTranslations,
-        },
-        models::HelloaoCompleteTranslation,
-    },
-};
-use anyhow::Result;
+use super::*;
 #[derive(Default)]
 pub struct HelloaoSource;
 impl BibleSource for HelloaoSource {
@@ -39,7 +23,7 @@ impl BibleSource for HelloaoSource {
             let normalized: Vec<NormalizedItem> = response
                 .translations
                 .into_iter()
-                .map(|t| NormalizedItem::from_helloao_translation(&t, self.id()))
+                .map(|t| t.into())
                 .collect();
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
@@ -61,7 +45,7 @@ impl BibleSource for HelloaoSource {
             let normalized: Vec<NormalizedItem> = response
                 .commentaries
                 .into_iter()
-                .map(|t| NormalizedItem::from_helloao_commentary(&t, self.id()))
+                .map(|t| t.into())
                 .collect();
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
@@ -80,11 +64,8 @@ impl BibleSource for HelloaoSource {
                 None,
             )
             .await?;
-            let normalized: Vec<NormalizedItem> = response
-                .datasets
-                .into_iter()
-                .map(|t| NormalizedItem::from_helloao_dataset(&t, self.id()))
-                .collect();
+            let normalized: Vec<NormalizedItem> =
+                response.datasets.into_iter().map(|t| t.into()).collect();
             // Optional: apply filtering from list_args here (language filter, etc.)
             // For now we can keep simple and let old resolve logic die slowly
             Ok(normalized)
@@ -95,8 +76,7 @@ impl BibleSource for HelloaoSource {
         import_args: &'a ImportArgs,
     ) -> BoxFuture<'a, Result<MasterCompleteTranslation>> {
         Box::pin(async move {
-            let raw: HelloaoCompleteTranslation =
-                HelloaoCompleteTranslation::get_or_fetch(import_args).await?;
+            let raw: HelloaoBible = HelloaoBible::get_or_fetch(import_args).await?;
             let master: MasterCompleteTranslation = raw.into();
             Ok(master)
         })

@@ -1,7 +1,8 @@
 use crate::{
     cli::commands::{ImportArgs, ListArgs},
     core::{
-        master_models::MasterCompleteTranslation, models::NormalizedItem, registry::SourceFeature,
+        models::{MasterCompleteTranslation, NormalizedItem},
+        registry::SourceFeature,
     },
 };
 use anyhow::Result;

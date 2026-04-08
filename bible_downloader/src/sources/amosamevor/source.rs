@@ -1,15 +1,4 @@
-use crate::{
-    cli::commands::ImportArgs,
-    core::{
-        cache::ApiCache,
-        master_models::MasterCompleteTranslation,
-        models::NormalizedItem,
-        provider::{BibleSource, BoxFuture},
-        traits::ApiResponse,
-    },
-    sources::amosamevor::{list::GitHubDir, models::AmosamevorBible},
-};
-use anyhow::Result;
+use super::*;
 const VERSIONS_BASE: &str = "https://api.github.com/repos/Amosamevor/Bible-json/contents/versions";
 #[derive(Debug, Clone, Copy)]
 pub struct AmosamevorSource;

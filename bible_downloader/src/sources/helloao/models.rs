@@ -1,17 +1,13 @@
-use std::fmt::Display;
-
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, to_string_pretty};
-
+use super::*;
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[allow(unused)]
 #[serde(rename_all = "camelCase")]
 /// Complete translation from Helloao API
-pub struct HelloaoCompleteTranslation {
+pub struct HelloaoBible {
     pub translation: HelloaoTranslation,
     pub books: Vec<HelloaoBook>,
 }
-impl Display for HelloaoCompleteTranslation {
+impl Display for HelloaoBible {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", to_string_pretty(self).unwrap())
     }

@@ -1,8 +1,7 @@
 use crate::core::provider::BibleSource;
-use crate::sources::amosamevor::source::AmosamevorSource;
-use crate::sources::helloao::source::HelloaoSource;
-use std::collections::HashMap;
-use std::sync::Arc;
+use crate::sources::AmosamevorSource;
+use crate::sources::HelloaoSource;
+use std::{collections::HashMap, sync::Arc};
 pub struct SourceRegistry {
     sources: HashMap<String, Arc<dyn BibleSource>>,
 }

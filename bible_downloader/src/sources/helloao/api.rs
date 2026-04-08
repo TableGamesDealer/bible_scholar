@@ -1,15 +1,11 @@
-use crate::{core::traits::GetFromAPI, sources::helloao::models::HelloaoCompleteTranslation};
-
 use super::*;
-use serde::{Deserialize, Serialize};
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableTranslations {
-    pub translations: Vec<Translation>,
+    pub translations: Vec<HelloaoTranslation>,
 }
 impl ApiResponse for BibleApiResponseAvailableTranslations {}
 impl FormatResponse for BibleApiResponseAvailableTranslations {
-    type Doot = Translation;
+    type Doot = HelloaoTranslation;
 
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.translations
@@ -17,11 +13,15 @@ impl FormatResponse for BibleApiResponseAvailableTranslations {
     fn what_am_i() -> &'static str {
         "Translation"
     }
+
+    fn what_souce_am_i_from() -> &'static str {
+        "Helloao"
+    }
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
-pub struct Translation {
+pub struct HelloaoTranslation {
     pub id: String,
     pub name: String,
     pub website: String,
@@ -40,7 +40,7 @@ pub struct Translation {
     pub languageName: String,
     pub languageEnglishName: String,
 }
-impl GetEnglishName for Translation {
+impl GetEnglishName for HelloaoTranslation {
     fn get_english_name(&self) -> String {
         self.englishName.clone()
     }
@@ -60,11 +60,11 @@ impl GetEnglishName for Translation {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableCommentaries {
-    pub commentaries: Vec<Commentary>,
+    pub commentaries: Vec<HelloaoCommentary>,
 }
 impl ApiResponse for BibleApiResponseAvailableCommentaries {}
 impl FormatResponse for BibleApiResponseAvailableCommentaries {
-    type Doot = Commentary;
+    type Doot = HelloaoCommentary;
 
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.commentaries
@@ -72,10 +72,13 @@ impl FormatResponse for BibleApiResponseAvailableCommentaries {
     fn what_am_i() -> &'static str {
         "Commentary"
     }
+    fn what_souce_am_i_from() -> &'static str {
+        "Helloao"
+    }
 }
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
-pub struct Commentary {
+pub struct HelloaoCommentary {
     pub id: String,
     pub name: String,
     pub website: String,
@@ -96,7 +99,7 @@ pub struct Commentary {
     pub languageName: String,
     pub languageEnglishName: String,
 }
-impl GetEnglishName for Commentary {
+impl GetEnglishName for HelloaoCommentary {
     fn get_english_name(&self) -> String {
         self.englishName.clone()
     }
@@ -116,11 +119,11 @@ impl GetEnglishName for Commentary {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableDatasets {
-    pub datasets: Vec<Dataset>,
+    pub datasets: Vec<HelloaoDataset>,
 }
 impl ApiResponse for BibleApiResponseAvailableDatasets {}
 impl FormatResponse for BibleApiResponseAvailableDatasets {
-    type Doot = Dataset;
+    type Doot = HelloaoDataset;
 
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.datasets
@@ -128,10 +131,13 @@ impl FormatResponse for BibleApiResponseAvailableDatasets {
     fn what_am_i() -> &'static str {
         "Dataset"
     }
+    fn what_souce_am_i_from() -> &'static str {
+        "Helloao"
+    }
 }
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
-pub struct Dataset {
+pub struct HelloaoDataset {
     pub id: String,
     pub name: String,
     pub website: String,
@@ -150,7 +156,7 @@ pub struct Dataset {
     pub languageName: String,
     pub languageEnglishName: String,
 }
-impl GetEnglishName for Dataset {
+impl GetEnglishName for HelloaoDataset {
     fn get_english_name(&self) -> String {
         self.englishName.clone()
     }
@@ -167,7 +173,7 @@ impl GetEnglishName for Dataset {
         self.listOfBooksApiLink.clone()
     }
 }
-impl GetFromAPI for HelloaoCompleteTranslation {
+impl GetFromAPI for HelloaoBible {
     fn make_cache_key(translation_id: &str) -> String {
         format!("helloao_{}_translation", translation_id)
     }

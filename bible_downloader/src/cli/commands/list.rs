@@ -1,8 +1,5 @@
 use super::*;
-use crate::core::{models::NormalizedList, registry::SourceRegistry};
-use anyhow::Result;
-use clap::Parser;
-use std::path::PathBuf;
+use crate::core::models::NormalizedList;
 #[derive(Parser, Debug)]
 /// Arguments for the list command
 pub struct ListArgs {
