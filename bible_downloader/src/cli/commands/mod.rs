@@ -18,10 +18,4 @@ pub use list::*;
 pub use sync::*;
 pub use workspace::*;
 
-use crate::{
-    cli::args::Choose,
-    core::{registry::SourceRegistry, traits::WriteArgs},
-};
-use anyhow::Result;
-use clap::Parser;
-use std::path::PathBuf;
+use super::*;

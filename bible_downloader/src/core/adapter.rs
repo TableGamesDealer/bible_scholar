@@ -1,9 +1,4 @@
-use crate::{
-    core::models::*,
-    sources::{AmosamevorBible, HelloaoBible},
-};
-use serde_json::Value;
-
+use super::*;
 impl From<HelloaoBible> for MasterCompleteTranslation {
     fn from(hello: HelloaoBible) -> MasterCompleteTranslation {
         MasterCompleteTranslation {

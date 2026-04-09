@@ -1,7 +1,4 @@
-// cli/args.rs
-use crate::{cli::commands::*, core::registry::SourceRegistry};
-use anyhow::Result;
-use clap::{Parser, Subcommand, ValueEnum};
+use super::*;
 #[derive(Parser, Debug)]
 #[command(
     version,

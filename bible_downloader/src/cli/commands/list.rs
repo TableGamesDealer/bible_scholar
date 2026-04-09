@@ -1,12 +1,11 @@
 use super::*;
-use crate::core::models::NormalizedList;
-#[derive(Parser, Debug)]
+#[derive(Parser, Debug, Clone)]
 /// Arguments for the list command
 pub struct ListArgs {
     #[arg(short, long, required = false)]
     pub choose: Choose,
-    #[arg(short, long, default_value = "helloao")]
-    pub source: String,
+    #[arg(short, long)]
+    pub source: Option<Source>,
     #[arg(
         short = 'a',
         long,
@@ -86,15 +85,35 @@ impl WriteArgs for ListArgs {
 }
 /// Returns a list of desired items
 pub async fn get_list(list_args: &ListArgs, registry: &SourceRegistry) -> Result<()> {
-    let source = registry
-        .get(&list_args.source)
-        .unwrap_or_else(|| registry.default_source());
-    let output = match list_args.choose {
-        Choose::Translation => source.list_translations(list_args),
-        Choose::Dataset => source.list_datasets(list_args),
-        Choose::Commentary => source.list_commentaries(list_args),
-    }
-    .await?
+    let output = match (list_args.clone().choose, list_args.clone().source) {
+        (Choose::Translation, Some(Source::Helloao)) => registry.hello.list_translations().await,
+        (Choose::Translation, Some(Source::Amosamevor)) => {
+            registry.amosamevor.list_translations().await
+        }
+        (Choose::Translation, None) => Ok([
+            registry.hello.list_translations().await?,
+            registry.amosamevor.list_translations().await?,
+        ]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()),
+        (Choose::Dataset, Some(Source::Helloao)) => registry.hello.list_datasets().await,
+        (Choose::Dataset, Some(Source::Amosamevor)) => {
+            todo!();
+        }
+        (Choose::Dataset, None) => Ok([registry.hello.list_datasets().await?]
+            .into_iter()
+            .flatten()
+            .collect::<Vec<_>>()),
+        (Choose::Commentary, Some(Source::Helloao)) => registry.hello.list_commentaries().await,
+        (Choose::Commentary, Some(Source::Amosamevor)) => {
+            todo!()
+        }
+        (Choose::Commentary, None) => Ok([registry.hello.list_commentaries().await?]
+            .into_iter()
+            .flatten()
+            .collect::<Vec<_>>()),
+    }?
     .format_list(list_args);
-    list_args.write_to(output)
+    list_args.write_to(output).await
 }

@@ -6,19 +6,16 @@ pub struct BibleApiResponseAvailableTranslations {
 impl ApiResponse for BibleApiResponseAvailableTranslations {}
 impl FormatResponse for BibleApiResponseAvailableTranslations {
     type Doot = HelloaoTranslation;
-
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.translations
     }
     fn what_am_i() -> &'static str {
         "Translation"
     }
-
     fn what_souce_am_i_from() -> &'static str {
-        "Helloao"
+        "helloao"
     }
 }
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[allow(non_snake_case, unused)]
 pub struct HelloaoTranslation {
@@ -40,24 +37,6 @@ pub struct HelloaoTranslation {
     pub languageName: String,
     pub languageEnglishName: String,
 }
-impl GetEnglishName for HelloaoTranslation {
-    fn get_english_name(&self) -> String {
-        self.englishName.clone()
-    }
-
-    fn get_language_english_name(&self) -> String {
-        self.languageEnglishName.clone()
-    }
-
-    fn get_id(&self) -> String {
-        self.id.clone()
-    }
-
-    fn get_url(&self) -> String {
-        self.completeTranslationApiLink.clone()
-    }
-}
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableCommentaries {
     pub commentaries: Vec<HelloaoCommentary>,
@@ -65,7 +44,6 @@ pub struct BibleApiResponseAvailableCommentaries {
 impl ApiResponse for BibleApiResponseAvailableCommentaries {}
 impl FormatResponse for BibleApiResponseAvailableCommentaries {
     type Doot = HelloaoCommentary;
-
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.commentaries
     }
@@ -73,7 +51,7 @@ impl FormatResponse for BibleApiResponseAvailableCommentaries {
         "Commentary"
     }
     fn what_souce_am_i_from() -> &'static str {
-        "Helloao"
+        "helloao"
     }
 }
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -99,24 +77,6 @@ pub struct HelloaoCommentary {
     pub languageName: String,
     pub languageEnglishName: String,
 }
-impl GetEnglishName for HelloaoCommentary {
-    fn get_english_name(&self) -> String {
-        self.englishName.clone()
-    }
-
-    fn get_language_english_name(&self) -> String {
-        self.languageEnglishName.clone()
-    }
-
-    fn get_id(&self) -> String {
-        self.id.clone()
-    }
-
-    fn get_url(&self) -> String {
-        self.listOfBooksApiLink.clone()
-    }
-}
-
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct BibleApiResponseAvailableDatasets {
     pub datasets: Vec<HelloaoDataset>,
@@ -124,7 +84,6 @@ pub struct BibleApiResponseAvailableDatasets {
 impl ApiResponse for BibleApiResponseAvailableDatasets {}
 impl FormatResponse for BibleApiResponseAvailableDatasets {
     type Doot = HelloaoDataset;
-
     fn get_vec(&mut self) -> &mut Vec<Self::Doot> {
         &mut self.datasets
     }
@@ -132,7 +91,7 @@ impl FormatResponse for BibleApiResponseAvailableDatasets {
         "Dataset"
     }
     fn what_souce_am_i_from() -> &'static str {
-        "Helloao"
+        "helloao"
     }
 }
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -155,23 +114,6 @@ pub struct HelloaoDataset {
     pub totalNumberOfReferences: u32,
     pub languageName: String,
     pub languageEnglishName: String,
-}
-impl GetEnglishName for HelloaoDataset {
-    fn get_english_name(&self) -> String {
-        self.englishName.clone()
-    }
-
-    fn get_language_english_name(&self) -> String {
-        self.languageEnglishName.clone()
-    }
-
-    fn get_id(&self) -> String {
-        self.id.clone()
-    }
-
-    fn get_url(&self) -> String {
-        self.listOfBooksApiLink.clone()
-    }
 }
 impl GetFromAPI for HelloaoBible {
     fn make_cache_key(translation_id: &str) -> String {

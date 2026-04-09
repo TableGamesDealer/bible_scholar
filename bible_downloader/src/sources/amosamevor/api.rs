@@ -1,4 +1,8 @@
 use super::*;
+/* Amosamevor is a github repo that we will first walk to determine the
+available languages, then translations such that we can always pull a
+fresh list. There is an API timeout if we spam this multiple times,
+We should be wary not to get timed out. */
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct GitHubDir(pub Vec<GitHubContentItem>);
@@ -19,7 +23,6 @@ pub struct GitHubContentItem {
 impl GitHubContentItem {
     pub fn to_normalized(&self, source_id: &str, language_code: &str) -> NormalizedItem {
         let base_name = self.name.trim_end_matches(".json").trim().to_string();
-
         // Create a clean, URL-safe ID while preserving readability
         let slug = base_name
             .to_lowercase()
@@ -31,16 +34,15 @@ impl GitHubContentItem {
             )
             .replace("--", "-")
             .replace("--", "-") // catch double replacements
+            .replace("--", "-") // catch triple replacements
             .trim_matches('-')
             .to_string();
-
         let full_id = format!("amosamevor-{}-{}", language_code, slug);
-
         NormalizedItem {
             source_id: source_id.to_string(),
             id: full_id,
             english_name: base_name.clone(),
-            name: base_name,
+            name: self.name.clone(),
             language_english_name: AmosamevorSource::language_code_to_english(language_code),
             short_name: None,
             complete_url: self.download_url.clone().unwrap_or_default(),

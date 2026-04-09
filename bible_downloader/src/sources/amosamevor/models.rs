@@ -1,4 +1,7 @@
 use super::*;
+/// Bibles from Amosamevor are stored in flat json. After much foolery
+/// it was found that they only way to parse it was doing a raw read.
+/// Serde was inadmissable here as it corrupts the order that it comes in.
 #[derive(Debug, Clone)]
 pub struct AmosamevorBible {
     /// List of (book_name, chapters_object) — order is preserved from JSON
@@ -22,12 +25,3 @@ impl AmosamevorBible {
         Ok(AmosamevorBible { books })
     }
 }
-// #[derive(Debug, Clone)]
-// pub struct OrderedAmosamevorBible {
-//     pub books: Vec<OrderedBook>,
-// }
-// #[derive(Debug, Clone)]
-// pub struct OrderedBook {
-//     pub name: String,
-//     pub chapters: Value,
-// }
