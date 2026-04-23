@@ -51,16 +51,15 @@ pub trait WriteArgs: Sized {
                     from_str::<Value>(b.to_string().as_str())?
                         .to_string()
                         .as_bytes(),
-                );
-                file
+                )
+                .await?;
+                file.flush().await?;
             }
             false => {
-                file.write_all(b.format_to_txt().as_bytes());
-                file
+                file.write_all(b.format_to_txt().as_bytes()).await?;
+                file.flush().await?;
             }
         }
-        .flush()
-        .await?;
         println!("✅ Saved to: {}", path.display());
         Ok(())
     }
